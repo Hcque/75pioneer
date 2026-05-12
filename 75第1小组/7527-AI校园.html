@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人工智能在校园 - 智慧教育新时代</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --secondary: #06B6D4;
+            --accent: #F59E0B;
+            --dark: #1E1B4B;
+            --light: #F8FAFC;
+            --gray: #64748B;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            color: #334155;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1E1B4B 0%, #312E81 30%, #4F46E5 60%, #06B6D4 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6,182,212,0.3) 0%, transparent 70%);
+            bottom: -100px;
+            left: -50px;
+            border-radius: 50%;
+        }
+
+        /* 粒子动画背景 */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #FBBF24, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 10px;
+            background: white;
+            border-radius: 2px;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 28px; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 统计数据 */
+        .stats {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #F8FAFC, #EEF2FF);
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1);
+            border-color: var(--primary-light);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* 通用标题样式 */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(6,182,212,0.1));
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(79,70,229,0.2);
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 应用场景 */
+        .scenarios {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .scenarios-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .scenario-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid #E2E8F0;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scenario-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .scenario-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .scenario-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .scenario-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .scenario-tags span {
+            padding: 0.3rem 0.8rem;
+            background: #F1F5F9;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* 核心技术 */
+        .technologies {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .tech-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .tech-visual {
+            position: relative;
+            padding: 3rem;
+        }
+
+        .tech-circle {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #EEF2FF, #E0F2FE);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .tech-circle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px dashed var(--primary-light);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .tech-center-icon {
+            font-size: 4rem;
+            z-index: 2;
+        }
+
+        .orbit-item {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .orbit-item:nth-child(1) { top: 0; left: 50%; transform: translate(-50%, -50%); }
+        .orbit-item:nth-child(2) { top: 15%; right: 5%; }
+        .orbit-item:nth-child(3) { bottom: 15%; right: 5%; }
+        .orbit-item:nth-child(4) { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
+        .orbit-item:nth-child(5) { bottom: 15%; left: 5%; }
+        .orbit-item:nth-child(6) { top: 15%; left: 5%; }
+
+        .tech-list {
+            list-style: none;
+        }
+
+        .tech-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .tech-item:hover {
+            background: #F8FAFC;
+            transform: translateX(5px);
+        }
+
+        .tech-item-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .tech-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .tech-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* 时间线 */
+        .timeline {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #1E1B4B, #312E81);
+            color: white;
+        }
+
+        .timeline .section-header h2 {
+            color: white;
+        }
+
+        .timeline .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .timeline .section-tag {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-light), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem 2rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-3px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--dark);
+            z-index: 2;
+        }
+
+        .timeline-year {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* 案例展示 */
+        .cases {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .cases-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .case-card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #E2E8F0;
+            transition: all 0.4s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .case-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(transparent, white);
+        }
+
+        .case-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .case-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-body p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .case-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .case-school {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .case-result {
+            font-size: 0.85rem;
+            padding: 0.3rem 0.8rem;
+            background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(6,182,212,0.1));
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* 优势对比 */
+        .advantages {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .comparison-table {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .comparison-table th {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .comparison-table tbody tr {
+            border-bottom: 1px solid #F1F5F9;
+            transition: background 0.3s;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        .comparison-table td {
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .check {
+            color: #10B981;
+            font-weight: bold;
+        }
+
+        .cross {
+            color: #EF4444;
+        }
+
+        /* CTA区域 */
+        .cta {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #4F46E5, #06B6D4);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+            top: -250px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.85);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta .btn-primary {
+            font-size: 1.1rem;
+            padding: 1.1rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .scenarios-grid,
+            .cases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .scenarios-grid,
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: row;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                AI校园
+            </div>
+            <ul class="nav-links">
+                <li><a href="#scenarios">应用场景</a></li>
+                <li><a href="#technologies">核心技术</a></li>
+                <li><a href="#timeline">发展历程</a></li>
+                <li><a href="#cases">案例展示</a></li>
+                <li><a href="#advantages">优势对比</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero" id="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🚀 智慧教育新时代</div>
+            <h1>人工智能<br>正在重塑 <span>校园生态</span></h1>
+            <p>从个性化学习到智能管理，从虚拟实验室到智慧教室，AI技术正在全方位赋能教育变革，让每一位学生都能享受最适合自己的教育。</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- 统计数据 -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #EEF2FF, #E0E7FF);">🏫</div>
+                <div class="stat-number" data-target="85">85%</div>
+                <div class="stat-label">高校已引入AI技术</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ECFDF5, #D1FAE5);">👨‍🎓</div>
+                <div class="stat-number" data-target="2000">2000万+</div>
+                <div class="stat-label">学生受益于AI教学</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FFF7ED, #FED7AA);">📊</div>
+                <div class="stat-number" data-target="40">40%</div>
+                <div class="stat-label">学习效率平均提升</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FDF2F8, #FBCFE8);">💡</div>
+                <div class="stat-number" data-target="300">300+</div>
+                <div class="stat-label">AI教育产品上线</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section class="scenarios" id="scenarios">
+        <div class="section-header fade-in">
+            <div class="section-tag">🎯 核心应用</div>
+            <h2>AI在校园的六大应用场景</h2>
+            <p>人工智能技术正在校园的各个角落发挥作用，从教学到管理，从学习到评估</p>
+        </div>
+        <div class="scenarios-grid">
+            <div class="scenario-card fade-in">
+                <div class="scenario-icon" style="background: linear-gradient(135deg, #EEF2FF, #C7D2FE);">📚</div>
+                <h3>个性化学习</h3>
+                <p>AI根据每位学生的学习习惯、知识掌握程度和兴趣偏好，生成专属学习路径，推荐最适合的学习资源和练习题目，实现真正的因材施教。</p>
+                <div class="scenario-tags">
+                    <span>自适应学习</span>
+                    <span>智能推荐</span>
+                    <span>学习分析</span>
+                </div>
+            </div>
+            <div class="scenario-card fade-in">
+                <div class="scenario-icon" style="background: linear-gradient(135deg, #ECFDF5, #A7F3D0);">🤖</div>
+                <h3>智能辅导系统</h3>
+                <p>24小时在线的AI导师可以随时解答学生疑问，提供实时反馈和针对性辅导，弥补传统课堂无法兼顾每个学生的局限。</p>
+                <div class="scenario-tags">
+                    <span>智能答疑</span>
+                    <span>作业批改</span>
+                    <span>实时反馈</span>
+                </div>
+            </div>
+            <div class="scenario-card fade-in">
+                <div class="scenario-icon" style="background: linear-gradient(135deg, #FFF7ED, #FED7AA);">🏛️</div>
+                <h3>智慧课堂管理</h3>
+                <p>通过AI分析课堂互动数据、学生注意力分布和教学效果，帮助教师优化教学策略，提升课堂质量和学生参与度。</p>
+                <div class="scenario-tags">
+                    <span>课堂分析</span>
+                    <span>考勤管理</span>
+                    <span>效果评估</span>
+                </div>
+            </div>
+            <div class="scenario-card fade-in">
+                <div class="scenario-icon" style="background: linear-gradient(135deg, #FDF2F8, #FBCFE8);">🔬</div>
+                <h3>虚拟实验室</h3>
+                <p>AI驱动虚拟仿真实验环境，让学生在安全的数字空间中进行实验操作，降低实验成本的同时提供更丰富的实验场景。</p>
+                <div class="scenario-tags">
+                    <span>虚拟仿真</span>
+                    <span>3D建模</span>
+                    <span>实验模拟</span>
+                </div>
+            </div>
+            <div class="scenario-card fade-in">
+                <div class="scenario-icon" style="background: linear-gradient(135deg, #F0F9FF, #BAE6FD);">🛡️</div>
+                <h3>校园安全监控</h3>
+                <p>AI视觉识别技术实时监控校园安全状况，智能识别异常行为、预警潜在风险，构建全方位智能安全防护体系。</p>
+                <div class="scenario-tags">
+                    <span>人脸识别</span>
+                    <span>行为分析</span>
+                    <span>预警系统</span>
+                </div>
+            </div>
+            <div class="scenario-card fade-in">
+                <div class="scenario-icon" style="background: linear-gradient(135deg, #FAF5FF, #E9D5FF);">📋</div>
+                <h3>智能行政管理</h3>
+                <p>AI自动化处理排课选课、成绩管理、资源分配等行政事务，大幅提升管理效率，让教育工作者回归教学本质。</p>
+                <div class="scenario-tags">
+                    <span>智能排课</span>
+                    <span>数据分析</span>
+                    <span>资源优化</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心技术 -->
+    <section class="technologies" id="technologies">
+        <div class="tech-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">⚙️ 技术驱动</div>
+                <h2>支撑智慧校园的核心技术</h2>
+                <p>多种前沿AI技术协同工作，共同构建完整的智慧教育生态系统</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-visual fade-in">
+                    <div class="tech-circle">
+                        <div class="tech-center-icon">🧠</div>
+                        <div class="orbit-item">🗣️</div>
+                        <div class="orbit-item">👁️</div>
+                        <div class="orbit-item">📊</div>
+                        <div class="orbit-item">🔗</div>
+                        <div class="orbit-item">🎯</div>
+                        <div class="orbit-item">💬</div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <ul class="tech-list">
+                        <li class="tech-item">
+                            <div class="tech-item-icon" style="background: linear-gradient(135deg, #EEF2FF, #C7D2FE);">🗣️</div>
+                            <div>
+                                <h4>自然语言处理 (NLP)</h4>
+                                <p>智能批改作文、语义理解答疑、多语言翻译、情感分析评估学生心理状态</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-item-icon" style="background: linear-gradient(135deg, #ECFDF5, #A7F3D0);">👁️</div>
+                            <div>
+                                <h4>计算机视觉 (CV)</h4>
+                                <p>课堂行为分析、 Attendance 识别、实验操作监测、校园安全预警</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-item-icon" style="background: linear-gradient(135deg, #FFF7ED, #FED7AA);">📊</div>
+                            <div>
+                                <h4>机器学习与预测分析</h4>
+                                <p>学业成绩预测、辍学风险预警、学习路径优化、教育资源精准配置</p>
+                            </div>
+                        </li>
+                        <li class="tech-item">
+                            <div class="tech-item-icon" style="background: linear-gradient(135deg, #FDF2F8, #FBCFE8);">💬</div>
+                            <div>
+                                <h4>大语言模型 (LLM)</h4>
+                                <p>智能教学助手、个性化内容生成、知识图谱构建、创造性思维启发</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发展历程 -->
+    <section class="timeline" id="timeline">
+        <div class="section-header fade-in">
+            <div class="section-tag">📅 发展历程</div>
+            <h2>AI教育的发展里程碑</h2>
+            <p>从概念到落地，AI正在以惊人的速度改变教育面貌</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2018</div>
+                    <h3>AI教育概念兴起</h3>
+                    <p>教育部发布人工智能教育相关指导文件，智慧校园概念开始普及</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <h3>在线教育大爆发</h3>
+                    <p>疫情推动在线教育快速发展，AI技术在其中扮演关键支撑角色</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <h3>自适应学习平台成熟</h3>
+                    <p>各大高校纷纷引入AI自适应学习系统，个性化学习成为现实</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <h3>大模型赋能教育</h3>
+                    <p>GPT等大语言模型爆发，AI助教、智能批改、个性化辅导全面升级</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h3>AI校园生态形成</h3>
+                    <p>从单一应用走向系统整合，AI全面融入教学、管理、服务各环节</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案例展示 -->
+    <section class="cases" id="cases">
+        <div class="section-header fade-in">
+            <div class="section-tag">🏆 成功案例</div>
+            <h2>AI赋能校园的真实案例</h2>
+            <p>来自全国各地学校的AI教育实践，展现了技术改变教育的巨大潜力</p>
+        </div>
+        <div class="cases-grid">
+            <div class="case-card fade-in">
+                <div class="case-image" style="background: linear-gradient(135deg, #EEF2FF, #C7D2FE);">🎓</div>
+                <div class="case-body">
+                    <h3>AI助教提升教学效率</h3>
+                    <p>引入AI助教系统后，教师批改作业时间减少60%，有更多精力关注学生个体发展和教学方法创新。</p>
+                    <div class="case-meta">
+                        <span class="case-school">📍 北京大学</span>
+                        <span class="case-result">效率提升 60%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card fade-in">
+                <div class="case-image" style="background: linear-gradient(135deg, #ECFDF5, #A7F3D0);">📐</div>
+                <div class="case-body">
+                    <h3>自适应数学学习平台</h3>
+                    <p>基于AI的数学学习平台根据学生水平动态调整难度，使数学平均分提升了25分，及格率提高35%。</p>
+                    <div class="case-meta">
+                        <span class="case-school">📍 清华大学附中</span>
+                        <span class="case-result">均分提升 25分</span>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card fade-in">
+                <div class="case-image" style="background: linear-gradient(135deg, #FFF7ED, #FED7AA);">🌐</div>
+                <div class="case-body">
+                    <h3>智慧校园管理系统</h3>
+                    <p>整合AI技术的校园管理平台实现了排课、考勤、资源调度的全自动化，管理成本降低45%。</p>
+                    <div class="case-meta">
+                        <span class="case-school">📍 浙江大学</span>
+                        <span class="case-result">成本降低 45%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 优势对比 -->
+    <section class="advantages" id="advantages">
+        <div class="section-header fade-in">
+            <div class="section-tag">⚡ 优势对比</div>
+            <h2>传统教学 vs AI智慧教学</h2>
+            <p>直观对比两种教学模式的差异，了解AI带来的变革性优势</p>
+        </div>
+        <div class="comparison-table fade-in">
+            <table>
+                <thead>
+                    <tr>
+                        <th>对比维度</th>
+                        <th>传统教学模式</th>
+                        <th>AI智慧教学</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>教学方式</td>
+                        <td>统一进度，标准化教学</td>
+                        <td><span class="check">✓</span> 个性化路径，因材施教</td>
+                    </tr>
+                    <tr>
+                        <td>反馈时效</td>
+                        <td>滞后，通常需数天</td>
+                        <td><span class="check">✓</span> 实时反馈，即时调整</td>
+                    </tr>
+                    <tr>
+                        <td>辅导时间</td>
+                        <td>受限于教师工作时间</td>
+                        <td><span class="check">✓</span> 24小时全天候在线</td>
+                    </tr>
+                    <tr>
+                        <td>数据利用</td>
+                        <td>经验驱动，主观判断</td>
+                        <td><span class="check">✓</span> 数据驱动，精准分析</td>
+                    </tr>
+                    <tr>
+                        <td>资源获取</td>
+                        <td>依赖教材和教师</td>
+                        <td><span class="check">✓</span> 海量资源智能推荐</td>
+                    </tr>
+                    <tr>
+                        <td>评估方式</td>
+                        <td>单一考试成绩为主</td>
+                        <td><span class="check">✓</span> 多维度综合素质评估</td>
+                    </tr>
+                    <tr>
+                        <td>管理效率</td>
+                        <td>大量人工操作</td>
+                        <td><span class="check">✓</span> 自动化智能管理</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta">
+        <h2>🚀 拥抱AI，共创智慧校园未来</h2>
+        <p>人工智能不是要取代教师，而是让教师更好地教书育人。让我们一起迎接教育的美好未来。</p>
+        <a href="#hero" class="btn btn-primary">了解更多 →</a>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>🎓 AI校园</h3>
+                <p>致力于推动人工智能技术在教育领域的创新应用，让每一位学生都能享受高质量、个性化的教育体验。</p>
+            </div>
+            <div class="footer-col">
+                <h4>应用场景</h4>
+                <ul>
+                    <li><a href="#">个性化学习</a></li>
+                    <li><a href="#">智能辅导</a></li>
+                    <li><a href="#">智慧课堂</a></li>
+                    <li><a href="#">虚拟实验室</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>核心技术</h4>
+                <ul>
+                    <li><a href="#">自然语言处理</a></li>
+                    <li><a href="#">计算机视觉</a></li>
+                    <li><a href="#">机器学习</a></li>
+                    <li><a href="#">大语言模型</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">团队介绍</a></li>
+                    <li><a href="#">合作院校</a></li>
+                    <li><a href="#">联系我们</a></li>
+                    <li><a href="#">加入团队</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 AI校园 · 智慧教育新时代</span>
+            <div class="social-links">
+                <a href="#">💬</a>
+                <a href="#">📧</a>
+                <a href="#">📱</a>
+                <a href="#">🌐</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 粒子动画
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 滚动显示动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 数字滚动动画
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.stat-number');
+            numbers.forEach(num => {
+                const target = parseInt(num.getAttribute('data-target'));
+                const suffix = num.textContent.replace(/[0-9]/g, '');
+                let current = 0;
+                const increment = target / 60;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    num.textContent = Math.floor(current) + suffix;
+                }, 25);
+            });
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

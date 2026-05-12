@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指尖乾坤 - 中国传统剪纸艺术</title>
+    <style>
+        /* --- 基础样式 --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #fdfbf7; /* 宣纸色背景 */
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* --- 头部 --- */
+        header {
+            background-color: #b71c1c;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 2px; }
+        .nav-links li { display: inline-block; margin-left: 20px; }
+        .nav-links a:hover { color: #ffccbc; }
+
+        /* --- 英雄区域 (用CSS图形代替图片) --- */
+        .hero {
+            background-color: #d32f2f;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        /* 这里用CSS画一个简单的窗花背景装饰 */
+        .hero::before {
+            content: '✿';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            transform: rotate(45deg);
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); z-index: 1; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; z-index: 1; }
+
+        /* --- 通用板块 --- */
+        section { padding: 60px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.2rem; color: #b71c1c; border-bottom: 3px solid #b71c1c; display: inline-block; padding-bottom: 10px; }
+
+        /* --- 风格卡片 --- */
+        .styles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid #b71c1c;
+        }
+        .card:hover { transform: translateY(-5px); }
+        
+        /* 用CSS颜色块代替图片 */
+        .card-visual { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; }
+        .bg-yangzhou { background: linear-gradient(45deg, #ff9a9e, #fecfef); }
+        .bg-weixian { background: linear-gradient(45deg, #a18cd1, #fbc2eb); }
+        .bg-shanbei { background: linear-gradient(45deg, #ff6a00, #ee0979); }
+
+        .card-content { padding: 20px; }
+        .card-content h3 { color: #b71c1c; margin-bottom: 10px; }
+
+        /* --- 教程步骤 --- */
+        .tutorial-section { background-color: #fff; }
+        .steps-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+        .step-item { flex: 1 1 250px; text-align: center; position: relative; padding: 20px; border: 1px solid #eee; border-radius: 10px; }
+        
+        /* 模拟GIF区域的CSS动画 */
+        .gif-mock {
+            width: 150px; height: 150px; background: #ffebee; border: 2px dashed #b71c1c;
+            border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .step-number {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: #b71c1c; color: white; width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        footer { background-color: #333; color: #ccc; text-align: center; padding: 20px 0; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">剪纸艺术</div>
+                <ul class="nav-links">
+                    <li><a href="7513主页2.0.html">返回首页</a></li>
+                    <li><a href="#styles">地域流派</a></li>
+                    <li><a href="#tutorial">简易教程</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 顶部海报 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>指尖上的非遗传承</h1>
+            <p>一把剪刀，一张红纸，剪出万千世界，纸上生花。</p>
+        </div>
+    </section>
+
+    <!-- 地域风格展示 -->
+    <section id="styles" class="container">
+        <div class="section-title">
+            <h2>南北流派 · 风格迥异</h2>
+            <p style="margin-top:10px; color:#666;">中国剪纸主要分为细腻婉约的南方派和粗犷豪放的北方派。</p>
+        </div>
+
+        <div class="styles-grid">
+            <!-- 风格 1 -->
+            <div class="card">
+                <div class="card-visual bg-yangzhou">🌸</div>
+                <div class="card-content">
+                    <h3>南方派：扬州剪纸</h3>
+                    <p><strong>特点：</strong>秀丽灵动，线条流畅。</p>
+                    <p>扬州剪纸以“花样”著称，构图严谨，刀法精细，讲究“圆如秋月、尖如麦芒”，具有极强的装饰性。</p>
+                </div>
+            </div>
+
+            <!-- 风格 2 -->
+            <div class="card">
+                <div class="card-visual bg-weixian">🎨</div>
+                <div class="card-content">
+                    <h3>北方派：蔚县剪纸</h3>
+                    <p><strong>特点：</strong>阴刻为主，色彩艳丽。</p>
+                    <p>不同于一般的“剪”纸，蔚县剪纸是“刻”出来的。它以阴刻为主，并在点染时使用品色，色彩对比强烈。</p>
+                </div>
+            </div>
+
+            <!-- 风格 3 -->
+            <div class="card">
+                <div class="card-visual bg-shanbei">🐂</div>
+                <div class="card-content">
+                    <h3>西北风：陕北剪纸</h3>
+                    <p><strong>特点：</strong>粗犷豪放，夸张变形。</p>
+                    <p>保留了古老的图腾崇拜意味，造型夸张、简练。常用于窗花，表现黄土高原的淳朴民风。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 简易教程部分 -->
+    <section id="tutorial" class="tutorial-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>动手试一试：团花剪纸</h2>
+                <p>只需三步，剪出一个漂亮的六角雪花/团花。</p>
+            </div>
+
+            <div class="steps-container">
+                <!-- 步骤 1 -->
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="gif-mock">📄</div>
+                    <h3>折叠</h3>
+                    <p>将正方形红纸对角折成三角形，再连续对折三次，形成一个小三角形楔子。</p>
+                </div>
+
+                <!-- 步骤 2 -->
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="gif-mock">✂️</div>
+                    <h3>描绘与剪刻</h3>
+                    <p>在折好的纸上画出图案（如月牙纹、锯齿纹）。先剪内部小孔，再剪外部轮廓。</p>
+                </div>
+
+                <!-- 步骤 3 -->
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="gif-mock">✨</div>
+                    <h3>展开</h3>
+                    <p>小心翼翼地展开纸张，压平，一个精美的团花剪纸就完成了！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 剪纸艺术传承网 | 弘扬传统文化</p>
+    </footer>
+
+</body>
+</html>

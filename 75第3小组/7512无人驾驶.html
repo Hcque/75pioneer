@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来城市与AI智能 - 无人车技术解析</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0a192f',
+                        secondary: '#172a46',
+                        accent: '#64ffda',
+                        highlight: '#00d4ff',
+                        purple: '#8b5cf6',
+                        darkblue: '#0f172a'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-purple;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 hover:-translate-y-1;
+            }
+            .glass {
+                @apply bg-white/5 backdrop-blur-md border border-white/10;
+            }
+            .neon-border {
+                @apply relative before:absolute before:inset-0 before:p-[1px] before:rounded-xl before:bg-gradient-to-r before:from-accent before:to-purple before:mask before:mask-border;
+            }
+            .grid-pattern {
+                background-image: 
+                    linear-gradient(rgba(100, 255, 218, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(100, 255, 218, 0.05) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+        }
+        
+        @layer base {
+            body {
+                @apply bg-primary text-gray-200 font-sans antialiased;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                @apply font-bold tracking-tight;
+            }
+        }
+        
+        /* 红绿灯动画 */
+        .traffic-light {
+            position: relative;
+            width: 120px;
+            height: 300px;
+            background-color: #111;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto;
+        }
+        
+        .light {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            opacity: 0.2;
+            transition: opacity 0.5s ease;
+        }
+        
+        .light.red {
+            background-color: #ff3860;
+        }
+        
+        .light.yellow {
+            background-color: #ffdd57;
+        }
+        
+        .light.green {
+            background-color: #23d160;
+        }
+        
+        .light.active {
+            opacity: 1;
+            box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 雷达扫描动画 */
+        .radar-sweep {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(0, 212, 255, 0.1);
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        .radar-sweep::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.3) 50%, transparent 100%);
+            transform-origin: center;
+            animation: radar-sweep 3s linear infinite;
+        }
+        
+        @keyframes radar-sweep {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #172a46;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #64ffda;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+    </style>
+</head>
+<body class="grid-pattern min-h-screen">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-car text-accent text-2xl"></i>
+                <span class="text-xl font-bold text-gradient">未来城市AI</span>
+            </div>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="#traffic-light" class="hover:text-accent transition-colors">红绿灯识别</a></li>
+                    <li><a href="#radar-system" class="hover:text-accent transition-colors">雷达系统</a></li>
+                    <li><a href="#ai-logic" class="hover:text-accent transition-colors">AI决策逻辑</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <!-- 英雄区域 -->
+        <section class="py-16 text-center" data-aos="fade-up">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 text-gradient">未来城市与AI智能</h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">探索无人车如何通过先进的AI技术感知周围环境，识别交通信号，并做出智能决策</p>
+        </section>
+
+        <!-- 红绿灯识别部分 -->
+        <section id="traffic-light" class="py-16" data-aos="fade-up" data-aos-delay="100">
+            <div class="neon-border">
+                <div class="glass rounded-xl p-8">
+                    <h2 class="text-3xl font-bold mb-6 text-gradient">无人车如何识别红绿灯？</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f2fd1a9851da4626bc3a88762878243b~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202604241108180ADA41E33A0848D8B0FA&rrcfp=f06b921b&x-expires=1779592136&x-signature=48VhJu7QbnRDqjGzxbuMLL07FsU%3D" 
+                                 alt="无人车识别红绿灯" 
+                                 class="rounded-lg shadow-lg w-full h-auto card-hover">
+                        </div>
+                        
+                        <div>
+                            <p class="mb-4">无人车识别红绿灯是一个复杂的"感知-定位-决策"过程，融合了多种先进技术：</p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-secondary/50 p-4 rounded-lg card-hover">
+                                    <h3 class="text-xl font-semibold text-accent mb-2">1. 多传感器感知</h3>
+                                    <p>无人车使用高清摄像头作为主要传感器，捕捉红绿灯的颜色和形状信息。同时，激光雷达提供高精度3D结构信息，毫米波雷达提供位置辅助，形成多传感器融合的感知系统。</p>
+                                </div>
+                                
+                                <div class="bg-secondary/50 p-4 rounded-lg card-hover">
+                                    <h3 class="text-xl font-semibold text-accent mb-2">2. AI图像识别</h3>
+                                    <p>通过深度学习算法，无人车能够从复杂环境中检测并识别红绿灯。系统使用数百万张标注好的红绿灯图片训练神经网络，实现高精度识别，包括圆形灯、箭头灯和倒计时数字。</p>
+                                </div>
+                                
+                                <div class="bg-secondary/50 p-4 rounded-lg card-hover">
+                                    <h3 class="text-xl font-semibold text-accent mb-2">3. 高精度地图与定位</h3>
+                                    <p>无人车配备高精度地图，提前标注了所有路口红绿灯的精确位置。结合GNSS、IMU和激光雷达定位，系统能够在到达路口前就预知红绿灯的存在，大幅提高识别效率。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 交互式红绿灯演示 -->
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold mb-6 text-center">交互式红绿灯识别演示</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-8 items-center">
+                            <div class="text-center">
+                                <div class="traffic-light mx-auto">
+                                    <div class="light red" id="red-light"></div>
+                                    <div class="light yellow" id="yellow-light"></div>
+                                    <div class="light green" id="green-light"></div>
+                                </div>
+                                <p class="mt-4 text-gray-400">实际交通信号灯</p>
+                            </div>
+                            
+                            <div class="flex flex-col items-center">
+                                <div class="radar-sweep mb-4"></div>
+                                <div class="flex space-x-4">
+                                    <div class="bg-secondary/50 p-3 rounded-lg">
+                                        <i class="fa fa-camera text-accent text-2xl"></i>
+                                        <p class="mt-2 text-sm">摄像头</p>
+                                    </div>
+                                    <div class="bg-secondary/50 p-3 rounded-lg">
+                                        <i class="fa fa-bullseye text-purple text-2xl"></i>
+                                        <p class="mt-2 text-sm">激光雷达</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-secondary/50 p-6 rounded-lg">
+                                <h4 class="text-xl font-semibold mb-4 text-center">AI识别结果</h4>
+                                <div id="ai-decision" class="text-center py-4 rounded-lg bg-darkblue/50 text-2xl font-bold">
+                                    等待信号...
+                                </div>
+                                <div class="mt-4 text-center">
+                                    <button id="start-demo" class="bg-accent text-primary px-6 py-2 rounded-lg font-bold hover:bg-accent/80 transition-colors">
+                                        开始演示
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 雷达系统部分 -->
+        <section id="radar-system" class="py-16" data-aos="fade-up" data-aos-delay="200">
+            <div class="neon-border">
+                <div class="glass rounded-xl p-8">
+                    <h2 class="text-3xl font-bold mb-6 text-gradient">雷达系统工作原理</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="mb-4">无人车配备多种雷达系统，各自承担不同的感知任务，共同构建全方位的环境认知：</p>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-secondary/50 p-5 rounded-lg card-hover">
+                                    <div class="flex items-start">
+                                        <div class="bg-accent/20 p-3 rounded-lg mr-4">
+                                            <i class="fa fa-soundcloud text-accent text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-accent mb-2">超声波雷达</h3>
+                                            <p class="mb-2">工作原理：发射40-58kHz超声波，通过计算反射时间差测距</p>
+                                            <ul class="list-disc list-inside text-gray-400 space-y-1">
+                                                <li>探测范围：0.1-3米</li>
+                                                <li>精度：厘米级</li>
+                                                <li>主要应用：泊车辅助、近距离障碍物检测</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-secondary/50 p-5 rounded-lg card-hover">
+                                    <div class="flex items-start">
+                                        <div class="bg-purple/20 p-3 rounded-lg mr-4">
+                                            <i class="fa fa-wifi text-purple text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-purple mb-2">毫米波雷达</h3>
+                                            <p class="mb-2">工作原理：发射76-81GHz高频电磁波，通过多普勒效应测量目标距离和速度</p>
+                                            <ul class="list-disc list-inside text-gray-400 space-y-1">
+                                                <li>探测范围：可达200米以上</li>
+                                                <li>特点：全天候工作，不受雨雾影响</li>
+                                                <li>主要应用：自适应巡航、自动紧急制动</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-secondary/50 p-5 rounded-lg card-hover">
+                                    <div class="flex items-start">
+                                        <div class="bg-highlight/20 p-3 rounded-lg mr-4">
+                                            <i class="fa fa-crosshairs text-highlight text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-highlight mb-2">激光雷达（LiDAR）</h3>
+                                            <p class="mb-2">工作原理：发射红外激光脉冲，通过飞行时间（ToF）生成3D点云地图</p>
+                                            <ul class="list-disc list-inside text-gray-400 space-y-1">
+                                                <li>精度：厘米级3D建模</li>
+                                                <li>特点：高分辨率，可识别物体形状</li>
+                                                <li>主要应用：环境建模、精确定位、物体识别</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/81759b4643204cd59b486da252d287e8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202604241108180ADA41E33A0848D8B0FA&rrcfp=f06b921b&x-expires=1779592148&x-signature=RDqzN%2FIrn%2BObxSJD9N2CM3H0WqQ%3D" 
+                                 alt="无人车雷达系统" 
+                                 class="rounded-lg shadow-lg w-full h-auto card-hover">
+                            
+                            <div class="mt-6 bg-secondary/50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold mb-2 text-center">多雷达协同工作的优势</h4>
+                                <p class="text-gray-400">三种雷达系统相互补充，形成全天候、全场景的感知能力：超声波雷达负责近距离，毫米波雷达负责中远距离，激光雷达提供高精度3D环境建模。这种多传感器融合方案大幅提高了系统的可靠性和安全性。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI决策逻辑部分 -->
+        <section id="ai-logic" class="py-16" data-aos="fade-up" data-aos-delay="300">
+            <div class="neon-border">
+                <div class="glass rounded-xl p-8">
+                    <h2 class="text-3xl font-bold mb-6 text-gradient">AI智能交通决策逻辑</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/7f29fa99686648c6b7576eb53e44343e~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202604241108180ADA41E33A0848D8B0FA&rrcfp=f06b921b&x-expires=1779592153&x-signature=cLKqGArgGm%2FvVsoyU6RoCwBF%2BD4%3D" 
+                                 alt="AI智能交通决策逻辑" 
+                                 class="rounded-lg shadow-lg w-full h-auto card-hover">
+                        </div>
+                        
+                        <div>
+                            <p class="mb-6">AI智能交通系统的决策逻辑是一个复杂的多层架构，从数据采集到最终决策执行形成完整闭环：</p>
+                            
+                            <div class="relative pl-8 pb-8">
+                                <!-- 连接线 -->
+                                <div class="absolute left-3 top-0 h-full w-0.5 bg-gradient-to-b from-accent to-purple"></div>
+                                
+                                <!-- 感知层 -->
+                                <div class="mb-8 relative">
+                                    <div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                        <span class="text-primary font-bold">1</span>
+                                    </div>
+                                    <h3 class="text-2xl font-semibold text-accent mb-3">感知层 - 数据采集</h3>
+                                    <div class="bg-secondary/50 p-4 rounded-lg">
+                                        <p class="mb-2">通过多种传感器实时采集交通环境数据：</p>
+                                        <ul class="grid grid-cols-2 gap-2 text-sm">
+                                            <li class="flex items-center"><i class="fa fa-video-camera text-accent mr-2"></i>交通摄像头</li>
+                                            <li class="flex items-center"><i class="fa fa-bullseye text-purple mr-2"></i>毫米波雷达</li>
+                                            <li class="flex items-center"><i class="fa fa-car text-highlight mr-2"></i>车载传感器</li>
+                                            <li class="flex items-center"><i class="fa fa-road text-green-400 mr-2"></i>路面传感器</li>
+                                            <li class="flex items-center"><i class="fa fa-cloud text-blue-400 mr-2"></i>气象传感器</li>
+                                            <li class="flex items-center"><i class="fa fa-users text-yellow-400 mr-2"></i>行人检测</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <!-- AI计算层 -->
+                                <div class="mb-8 relative">
+                                    <div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-purple flex items-center justify-center">
+                                        <span class="text-white font-bold">2</span>
+                                    </div>
+                                    <h3 class="text-2xl font-semibold text-purple mb-3">AI计算层 - 分析处理</h3>
+                                    <div class="bg-secondary/50 p-4 rounded-lg">
+                                        <p class="mb-2">对采集的数据进行实时分析和处理：</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li class="flex items-start">
+                                                <i class="fa fa-database text-purple mr-2 mt-1"></i>
+                                                <span>数据整合清洗：过滤噪声，提取有效信息</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fa fa-brain text-accent mr-2 mt-1"></i>
+                                                <span>AI态势分析：识别车辆、行人、信号灯状态</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fa fa-chart-line text-highlight mr-2 mt-1"></i>
+                                                <span>风险预测研判：预测潜在危险和交通状况变化</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <!-- 管控层 -->
+                                <div class="relative">
+                                    <div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-highlight flex items-center justify-center">
+                                        <span class="text-primary font-bold">3</span>
+                                    </div>
+                                    <h3 class="text-2xl font-semibold text-highlight mb-3">管控层 - 决策执行</h3>
+                                    <div class="bg-secondary/50 p-4 rounded-lg">
+                                        <p class="mb-2">基于分析结果做出最优决策并执行：</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li class="flex items-start">
+                                                <i class="fa fa-traffic-light text-yellow-400 mr-2 mt-1"></i>
+                                                <span>信号灯智能调控：根据实时交通流量优化配时</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fa fa-map-signs text-green-400 mr-2 mt-1"></i>
+                                                <span>车辆导航调度：提供最优行驶路线</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fa fa-exclamation-triangle text-red-400 mr-2 mt-1"></i>
+                                                <span>事故预警推送：及时提醒潜在危险</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 简单逻辑图示 -->
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-semibold mb-6 text-center">无人车简单决策逻辑示例</h3>
+                        
+                        <div class="bg-secondary/30 p-6 rounded-xl">
+                            <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                                <!-- 输入 -->
+                                <div class="bg-darkblue/50 p-4 rounded-lg w-full md:w-1/4">
+                                    <h4 class="text-center text-accent mb-2">输入信息</h4>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center"><i class="fa fa-lightbulb-o text-yellow-400 mr-2"></i>红灯信号</li>
+                                        <li class="flex items-center"><i class="fa fa-car text-gray-300 mr-2"></i>前方无车</li>
+                                        <li class="flex items-center"><i class="fa fa-clock-o text-blue-400 mr-2"></i>倒计时15秒</li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- 箭头 -->
+                                <div class="hidden md:block">
+                                    <i class="fa fa-long-arrow-right text-accent text-2xl"></i>
+                                </div>
+                                <div class="block md:hidden">
+                                    <i class="fa fa-long-arrow-down text-accent text-2xl"></i>
+                                </div>
+                                
+                                <!-- 决策 -->
+                                <div class="bg-darkblue/50 p-4 rounded-lg w-full md:w-1/4">
+                                    <h4 class="text-center text-purple mb-2">AI决策过程</h4>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center"><i class="fa fa-check-circle text-green-400 mr-2"></i>识别红灯信号</li>
+                                        <li class="flex items-center"><i class="fa fa-calculator text-accent mr-2"></i>计算停车距离</li>
+                                        <li class="flex items-center"><i class="fa fa-balance-scale text-yellow-400 mr-2"></i>决策：平稳停车</li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- 箭头 -->
+                                <div class="hidden md:block">
+                                    <i class="fa fa-long-arrow-right text-accent text-2xl"></i>
+                                </div>
+                                <div class="block md:hidden">
+                                    <i class="fa fa-long-arrow-down text-accent text-2xl"></i>
+                                </div>
+                                
+                                <!-- 输出 -->
+                                <div class="bg-darkblue/50 p-4 rounded-lg w-full md:w-1/4">
+                                    <h4 class="text-center text-highlight mb-2">执行动作</h4>
+                                    <ul class="space-y-2 text-sm">
+                                        <li class="flex items-center"><i class="fa fa-sliders text-blue-400 mr-2"></i>减速至5km/h</li>
+                                        <li class="flex items-center"><i class="fa fa-hand-paper-o text-red-400 mr-2"></i>轻踩刹车</li>
+                                        <li class="flex items-center"><i class="fa fa-flag-checkered text-green-400 mr-2"></i>停止线前停车</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 返回主页按钮 -->
+        <section class="py-12 text-center" data-aos="fade-up">
+            <a href="#" class="inline-block bg-gradient-to-r from-accent to-purple text-primary px-8 py-3 rounded-lg font-bold text-lg hover:opacity-90 transition-opacity shadow-lg shadow-accent/20">
+                <i class="fa fa-home mr-2"></i>返回主页
+            </a>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="glass py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">© 2026 未来城市与AI智能 | 无人车技术解析</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                    <i class="fa fa-facebook"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                    <i class="fa fa-twitter"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                    <i class="fa fa-instagram"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                    <i class="fa fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 红绿灯演示
+            const redLight = document.getElementById('red-light');
+            const yellowLight = document.getElementById('yellow-light');
+            const greenLight = document.getElementById('green-light');
+            const aiDecision = document.getElementById('ai-decision');
+            const startDemo = document.getElementById('start-demo');
+            
+            let demoRunning = false;
+            
+            startDemo.addEventListener('click', function() {
+                if (demoRunning) return;
+                
+                demoRunning = true;
+                startDemo.disabled = true;
+                startDemo.textContent = '演示中...';
+                
+                // 红灯
+                setTimeout(() => {
+                    redLight.classList.add('active');
+                    aiDecision.textContent = '检测到红灯';
+                    aiDecision.className = 'text-center py-4 rounded-lg bg-red-900/30 text-2xl font-bold text-red-400';
+                }, 1000);
+                
+                // 红灯转黄灯
+                setTimeout(() => {
+                    redLight.classList.remove('active');
+                    yellowLight.classList.add('active');
+                    aiDecision.textContent = '检测到黄灯';
+                    aiDecision.className = 'text-center py-4 rounded-lg bg-yellow-900/30 text-2xl font-bold text-yellow-400';
+                }, 4000);
+                
+                // 黄灯转绿灯
+                setTimeout(() => {
+                    yellowLight.classList.remove('active');
+                    greenLight.classList.add('active');
+                    aiDecision.textContent = '检测到绿灯';
+                    aiDecision.className = 'text-center py-4 rounded-lg bg-green-900/30 text-2xl font-bold text-green-400';
+                }, 6000);
+                
+                // 重置
+                setTimeout(() => {
+                    greenLight.classList.remove('active');
+                    aiDecision.textContent = '等待信号...';
+                    aiDecision.className = 'text-center py-4 rounded-lg bg-darkblue/50 text-2xl font-bold';
+                    demoRunning = false;
+                    startDemo.disabled = false;
+                    startDemo.textContent = '开始演示';
+                }, 9000);
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

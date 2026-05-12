@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生网页制作作品展示</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background-color: #f4f7f6;
+}
+
+/* 头部 */
+header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    margin-bottom: 2rem;
+}
+
+/* 容器 */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* 网格 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* 卡片 */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* 按钮 */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 18px;
+    background: #667eea;
+    color: white;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* 点赞区 */
+.actions {
+    margin-top: 15px;
+}
+
+.actions button {
+    border: none;
+    background: #eee;
+    margin: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.actions button:hover {
+    background: #667eea;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎨 学生网页制作作品展示</h1>
+    <p>给你喜欢的小组点个赞吧！</p>
+</header>
+
+<div class="container">
+<div class="grid">
+
+<!-- 1 -->
+<div class="card" data-id="group1">
+<h2>第1小组</h2>
+<a href="75第1小组/7518-主页.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group1','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group1','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group1','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="card" data-id="group2">
+<h2>第2小组</h2>
+<a href="75第2小组/7510.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group2','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group2','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group2','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="card" data-id="group3">
+<h2>第3小组</h2>
+<a href="75第3小组/7515主页.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group3','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group3','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group3','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="card" data-id="group4">
+<h2>第4小组</h2>
+<a href="75第4小组/7513主页2.0.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group4','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group4','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group4','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="card" data-id="group5">
+<h2>第5小组</h2>
+<a href="75第5小组/7532.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group5','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group5','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group5','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="card" data-id="group6">
+<h2>第6小组</h2>
+<a href="75第6小组/7534主页.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group6','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group6','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group6','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="card" data-id="group7">
+<h2>第7小组</h2>
+<a href="75第7小组/7538.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group7','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group7','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group7','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="card" data-id="group8">
+<h2>第8小组</h2>
+<a href="75第8小组/主页.html" class="btn">进入主页</a>
+<div class="actions">
+<button onclick="vote(event,'group8','like')">👍 <span>0</span></button>
+<button onclick="vote(event,'group8','smile')">😊 <span>0</span></button>
+<button onclick="vote(event,'group8','love')">❤️ <span>0</span></button>
+</div>
+</div>
+
+</div>
+</div>
+
+<footer style="text-align:center;padding:20px;color:#888;">
+© 2026 学生作品展示
+</footer>
+
+<script>
+// 加载数据
+function loadVotes() {
+    document.querySelectorAll(".card").forEach(card => {
+        const id = card.dataset.id;
+        const data = JSON.parse(localStorage.getItem(id)) || {like:0, smile:0, love:0};
+
+        const btns = card.querySelectorAll("button");
+        btns[0].children[0].innerText = data.like;
+        btns[1].children[0].innerText = data.smile;
+        btns[2].children[0].innerText = data.love;
+    });
+}
+
+// 投票
+function vote(e, group, type) {
+    e.stopPropagation();
+
+    let data = JSON.parse(localStorage.getItem(group)) || {like:0, smile:0, love:0};
+    data[type]++;
+
+    localStorage.setItem(group, JSON.stringify(data));
+    loadVotes();
+}
+
+loadVotes();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动物伙伴与生态保护 - 守护自然共生</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+
+        /* 页面基础样式：绿白主色调 */
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.8;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23e6f4e6" d="M0 0L100 100H0z"/></svg>');
+        }
+
+        /*  */
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        
+        .back-home {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            color: #2e7d32;
+            padding: 8px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .back-home:hover {
+            background: #f1f8e9;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 卡片样式：核心美化效果 */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.08);
+            border-left: 5px solid #4caf50;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(46, 125, 50, 0.15);
+        }
+
+        /* 标题样式 */
+        .card-title {
+            color: #2e7d32;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title::before {
+            content: "🌿";
+            font-size: 1.5rem;
+        }
+
+        /* 段落样式 */
+        .card p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* 图片样式 */
+        .animal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* 重点标签 */
+        .highlight {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* 生态小贴士 */
+        .tip {
+            background: #f1f8e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #81c784;
+        }
+
+        .tip h4 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+
+        /* 底部区域 */
+        .footer {
+            background: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .card-title {
+                font-size: 1.5rem;
+            }
+            .animal-img {
+                height: 220px;
+            }
+            .back-home {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="header">
+        <a href="index.html" class="back-home"></a>
+        <h1>动物伙伴与生态保护</h1>
+        <p class="subtitle">尊重生命 · 守护自然 · 共生共荣</p>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <!-- 国宝熊猫板块 -->
+        <div class="card">
+            <h2 class="card-title"><a href="7507.html">国宝大熊猫：中国的生态名片</h2>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/25095/cut-20230906154234-563846668_png/0" alt="大熊猫" class="animal-img">
+            <p>大熊猫是中国特有的珍稀动物，被誉为<span class="highlight">活化石</span>和<span class="highlight">中国国宝</span>，是世界生物多样性保护的旗舰物种。</p>
+            <p>它们以竹子为主要食物，栖息于四川、陕西、甘肃的深山竹林中。经过数十年的保护，大熊猫的野外种群数量稳步增长，濒危等级从"濒危"下调至"易危"，成为全球生态保护的成功典范。</p>
+            <div class="tip">
+                <h4>🌱 保护小贴士</h4>
+                <p>保护大熊猫的栖息地，就是保护整片森林生态系统，间接守护了金丝猴、羚牛等上百种珍稀野生动物。</p>
+            </div>
+        </div>
+
+        <!-- 流浪动物板块 -->
+        <div class="card">
+            <h2 class="card-title"><a href="7525.html">身边的流浪动物：用爱温暖生命</a></h2>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/23016/20210324110404-111582091_jpg/0" alt="流浪动物" class="animal-img">
+            <p>流浪猫、流浪狗是我们身边最常见的流浪动物，它们因遗弃、走失等原因无家可归，面临着饥饿、伤病、严寒的生存考验。</p> 
+<p>每一只流浪动物都是鲜活的生命，它们的存在也维持着城市生态的平衡（如流浪猫控制鼠患）。关爱流浪动物，是城市文明的体现，也是生态保护的重要一环。</p>
+            <div class="tip">
+                <h4>🌱 关爱行动</h4>
+                <p>以领养代替购买，科学绝育，拒绝遗弃，为流浪动物提供干净的水和食物，用温柔守护身边的小生命。</p>
+            </div>
+        </div>
+
+        <!-- 海洋危机板块 -->
+        <div class="card">
+            <h2 class="card-title"><a href="7501.html">海洋生态危机：守护蓝色家园</h2>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/16344/20210628170626-1224566961_jpg/0" alt="海洋生物" class="animal-img">
+            <p>海洋是地球的生命摇篮，如今却面临着<span class="highlight">塑料污染、过度捕捞、珊瑚白化、全球变暖</span>等多重危机，海龟、海豚、珊瑚礁等海洋生物的生存受到严重威胁。</p>
+            <p>每年有数百万吨塑料垃圾流入海洋，数十万海洋生物因误食塑料或被渔网缠绕而死亡。海洋生态的破坏，最终会影响整个地球的生态平衡和人类的生存环境。</p>
+            <div class="tip">
+                <h4>🌱 守护行动</h4>
+                <p>减少使用一次性塑料制品，不随意丢弃垃圾，拒绝购买濒危海洋生物制品，低碳生活减缓全球变暖。</p>
+            </div>
+        </div>
+
+        <!-- 昆虫旅馆板块 -->
+        <div class="card">
+            <h2 class="card-title"><a href="7537.html">昆虫旅馆：微小生命的生态家园</h2>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/27368/20220516161434-1156333268_jpg/0" alt="昆虫旅馆" class="animal-img">
+            <p>昆虫是生态系统中不可或缺的一部分，蜜蜂、蝴蝶、瓢虫等传粉昆虫和益虫，维持着植物繁衍和生态平衡。<span class="highlight">昆虫旅馆</span>是人类为昆虫打造的安全栖息地。</p>
+            <p>我们可以利用枯枝、落叶、竹筒、木块等天然材料制作昆虫旅馆，为独居蜂、瓢虫、草蛉等提供越冬、繁殖的场所，是城市和庭院生态保护的创意实践。</p>
+            <div class="tip">
+                <h4>🌱 制作小贴士</h4>
+                <p>昆虫旅馆无需复杂工艺，使用纯天然材料，放置在花园、阳台等阴凉通风处，就能成为微小昆虫的温暖港湾。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面底部 -->
+    <div class="footer">
+        <p>🌍 动物伙伴与生态保护 | 尊重每一个生命，守护我们共同的地球家园</p>
+        <p style="margin-top: 8px; font-size: 0.9rem;">© 2025 自然生态保护宣传平台</p>
+    </div>
+</body>
+</html>

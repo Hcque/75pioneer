@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人工智能的奇妙世界</title>
+    <!-- 引入粒子背景库 -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 粒子背景容器 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c1445, #1a237e, #311b92);
+            z-index: -1;
+        }
+
+        /* 页面主体容器 */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 0;
+        }
+
+        /* 标题样式 */
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 42px;
+            margin: 20px 0;
+            text-shadow: 0 0 15px rgba(100, 200, 255, 0.8);
+        }
+
+        /* AI冷知识滚动条 */
+        .knowledge-bar {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 12px 30px;
+            margin: 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .knowledge-text {
+            display: inline-block;
+            color: #fff;
+            font-size: 16px;
+            animation: scroll 25s linear infinite;
+        }
+        /* 滚动动画 */
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* AI大脑导航栏 */
+        .nav-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        .nav-item {
+            width: 160px;
+            height: 160px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            border: 2px solid rgba(130, 170, 255, 0.4);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(100,150,255,0.2);
+        }
+        .nav-item:hover {
+            transform: translateY(-10px) scale(1.08);
+            border-color: #64b5f6;
+            box-shadow: 0 0 30px rgba(100,180,255,0.6);
+        }
+        /* AI大脑图标 */
+        .ai-brain {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 12px;
+            background-image: url("https://cdn-icons-png.flaticon.com/512/10576/10576896.png");
+            background-size: cover;
+            filter: drop-shadow(0 0 10px #82b1ff);
+        }
+        .nav-text {
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态粒子背景 -->
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <!-- 主标题 -->
+        <h1 class="title">🤖 人工智能的奇妙世界</h1>
+
+        <!-- 每日AI冷知识 滚动条 -->
+        <div class="knowledge-bar">
+            <div class="knowledge-text">
+                【每日AI冷知识】1.世界上第一个AI程序诞生于1951年；2.AI绘画模型可以学习上万种艺术风格；3.校园AI能自动识别课堂专注度；4.游戏AI正在学习像人类一样思考；5.全球首个AI伦理法案已在欧盟生效；6.人工智能可以自己创作音乐、诗歌和小说
+            </div>
+        </div>
+
+        <!-- AI大脑导航栏（5个内容页超链接） -->
+        <div class="nav-box">
+            <a href="home.html" class="nav-item">
+                <div class="ai-brain"></div>
+                <span class="nav-text">网站主页</span>
+            </a>
+            <a href="campus.html" class="nav-item">
+                <div class="ai-brain"></div>
+                <span class="nav-text">AI在校园</span>
+            </a>
+            <a href="artist.html" class="nav-item">
+                <div class="ai-brain"></div>
+                <span class="nav-text">AI艺术家</span>
+            </a>
+            <a href="game.html" class="nav-item">
+                <div class="ai-brain"></div>
+                <span class="nav-text">AI与游戏</span>
+            </a>
+            <a href="ethics.html" class="nav-item">
+                <div class="ai-brain"></div>
+                <span class="nav-text">AI伦理法庭</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 粒子背景初始化 -->
+    <script>
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80 },
+                color: { value: "#82b1ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.6 },
+                size: { value: 3 },
+                line_linked: {
+                    enable: true,
+                    distance: 120,
+                    color: "#82b1ff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+</html>

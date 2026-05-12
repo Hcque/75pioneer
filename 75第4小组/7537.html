@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十四节气 · 现代节气日历</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --spring: #7CB342;
+    --spring-light: #C5E1A5;
+    --summer: #E64A19;
+    --summer-light: #FFAB91;
+    --autumn: #F9A825;
+    --autumn-light: #FFE082;
+    --winter: #1565C0;
+    --winter-light: #90CAF9;
+    --bg-dark: #1a1a2e;
+    --bg-card: rgba(255,255,255,0.06);
+    --text-primary: #f0e6d3;
+    --text-secondary: #b8a99a;
+    --gold: #d4a853;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== Particle Background ===== */
+  #particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, rgba(26,26,46,1) 0%, rgba(26,26,46,0.8) 100%);
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .header-ornament {
+    font-size: 14px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    margin-bottom: 15px;
+    opacity: 0.7;
+  }
+
+  .header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #f0e6d3, var(--gold), #f0e6d3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 12px;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    letter-spacing: 4px;
+    font-weight: 300;
+  }
+
+  /* ===== Season Navigation ===== */
+  .season-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 20px;
+    background: rgba(26,26,46,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,168,83,0.15);
+  }
+
+  .season-btn {
+    padding: 10px 28px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .season-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+  }
+
+  .season-btn:hover::before { left: 100%; }
+
+  .season-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(212,168,83,0.2);
+  }
+
+  .season-btn.active {
+    background: linear-gradient(135deg, rgba(212,168,83,0.2), rgba(212,168,83,0.05));
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 5px 25px rgba(212,168,83,0.15);
+  }
+
+  .season-btn.active-spring { border-color: var(--spring); color: var(--spring); background: rgba(124,179,66,0.1); }
+  .season-btn.active-summer { border-color: var(--summer); color: var(--summer); background: rgba(230,74,25,0.1); }
+  .season-btn.active-autumn { border-color: var(--autumn); color: var(--autumn); background: rgba(249,168,37,0.1); }
+  .season-btn.active-winter { border-color: var(--winter); color: var(--winter); background: rgba(21,101,192,0.1); }
+
+  /* ===== Main Content ===== */
+  .main-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ===== Season Section ===== */
+  .season-section {
+    display: none;
+    animation: fadeInSection 0.6s ease;
+  }
+
+  .season-section.active { display: block; }
+
+  @keyframes fadeInSection {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .season-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .season-header .season-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .season-header h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin-bottom: 8px;
+  }
+
+  .season-header .season-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  .season-spring .season-header h2 { color: var(--spring); }
+  .season-summer .season-header h2 { color: var(--summer); }
+  .season-autumn .season-header h2 { color: var(--autumn); }
+  .season-winter .season-header h2 { color: var(--winter); }
+
+  /* ===== Terms Grid ===== */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+  }
+
+  /* ===== Term Card ===== */
+  .term-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+
+  .term-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    transition: height 0.5s;
+  }
+
+  .term-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .term-card:hover::before { height: 4px; }
+
+  .spring-card::before { background: linear-gradient(90deg, var(--spring), var(--spring-light)); }
+  .summer-card::before { background: linear-gradient(90deg, var(--summer), var(--summer-light)); }
+  .autumn-card::before { background: linear-gradient(90deg, var(--autumn), var(--autumn-light)); }
+  .winter-card::before { background: linear-gradient(90deg, var(--winter), var(--winter-light)); }
+
+  .card-inner {
+    padding: 30px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .term-number {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    opacity: 0.1;
+    line-height: 1;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+  }
+
+  .term-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    margin-bottom: 4px;
+  }
+
+  .term-name-cn {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  .term-date {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+
+  .spring-card .term-name { color: var(--spring-light); }
+  .spring-card .term-date { background: rgba(124,179,66,0.15); color: var(--spring); }
+  .summer-card .term-name { color: var(--summer-light); }
+  .summer-card .term-date { background: rgba(230,74,25,0.15); color: var(--summer); }
+  .autumn-card .term-name { color: var(--autumn-light); }
+  .autumn-card .term-date { background: rgba(249,168,37,0.15); color: var(--autumn); }
+  .winter-card .term-name { color: var(--winter-light); }
+  .winter-card .term-date { background: rgba(21,101,192,0.15); color: var(--winter); }
+
+  /* Card Sections */
+  .card-section {
+    margin-bottom: 18px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .card-section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .section-label .icon { font-size: 1rem; }
+
+  .poem-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    font-style: italic;
+    opacity: 0.9;
+  }
+
+  .poem-source {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+
+  .food-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .food-tag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    background: rgba(212,168,83,0.1);
+    border: 1px solid rgba(212,168,83,0.2);
+    color: var(--gold);
+  }
+
+  .climate-text {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .climate-bar {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .climate-bar-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .climate-bar-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .climate-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .temp-fill { background: linear-gradient(90deg, #ff6b6b, #ffa07a); }
+  .rain-fill { background: linear-gradient(90deg, #64b5f6, #42a5f5); }
+
+  /* ===== Modal ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-content {
+    background: linear-gradient(135deg, #1e1e3a, #2a2a4a);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 50px 40px;
+    position: relative;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .modal-close:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-primary);
+    transform: rotate(90deg);
+  }
+
+  .modal-season-icon { font-size: 4rem; text-align: center; margin-bottom: 10px; }
+  .modal-term-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    letter-spacing: 10px;
+    margin-bottom: 5px;
+  }
+  .modal-term-sub {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+  }
+
+  .modal-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,168,83,0.3), transparent);
+    margin: 25px 0;
+  }
+
+  .modal-section { margin-bottom: 25px; }
+
+  .modal-section h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .modal-section h3 .icon { font-size: 1.3rem; }
+
+  .modal-poem {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    line-height: 2.2;
+    color: var(--text-primary);
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    border-left: 3px solid var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .modal-poem .source {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-style: normal;
+    letter-spacing: 2px;
+  }
+
+  .modal-foods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-food-tag {
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    background: rgba(212,168,83,0.1);
+    border: 1px solid rgba(212,168,83,0.25);
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .modal-climate {
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--text-secondary);
+    padding: 15px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px;
+  }
+
+  .modal-climate-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .stat-item {
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(212,168,83,0.3); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(212,168,83,0.5); }
+
+  /* ===== Footer ===== */
+  .footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+  }
+
+  .footer .ornament {
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: 10px;
+    letter-spacing: 6px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .terms-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .card-inner { padding: 22px; }
+    .modal-content { padding: 35px 25px; }
+    .modal-term-name { font-size: 2rem; letter-spacing: 6px; }
+    .season-btn { padding: 8px 18px; font-size: 0.85rem; }
+    .header h1 { letter-spacing: 6px; }
+  }
+
+  /* ===== Loading Animation ===== */
+  .term-card {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .term-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  /* Current term indicator */
+  .current-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    background: rgba(212,168,83,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- Header -->
+<header class="header"> 
+<li><a href="7513主页2.0.html">返回首页</a></li>
+  <div class="header-ornament">◆ ◇ ◆ ◇ ◆</div>
+  <h1>二十四节气</h1>
+  <p>顺天应时 · 四时有序 · 诗意栖居</p>
+</header>
+
+<!-- Season Navigation -->
+<nav class="season-nav">
+  <button class="season-btn active" data-season="all">🌍 全部</button>
+  <button class="season-btn" data-season="spring">🌸 春</button>
+  <button class="season-btn" data-season="summer">☀️ 夏</button>
+  <button class="season-btn" data-season="autumn">🍂 秋</button>
+  <button class="season-btn" data-season="winter">❄️ 冬</button>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content" id="mainContent"></main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-content" id="modalContent">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="ornament">◆ ◇ ◆ ◇ ◆</div>
+  <p>二十四节气 · 中国古人留给世界的时间智慧</p>
+  <p style="margin-top:5px; opacity:0.5;">UNESCO 人类非物质文化遗产代表作</p>
+</footer>
+
+<script>
+// ===== Solar Terms Data =====
+const solarTerms = [
+  // === SPRING ===
+  {
+    id: 1, season: 'spring', name: '立春', pinyin: 'Lì Chūn',
+    date: '2月3-5日', english: 'Beginning of Spring',
+    icon: '🌱',
+    poem: '东风带雨逐西风，大地阳和暖气生。\n万物苏萌山水醒，农家岁首又谋耕。',
+    poemSource: '《立春》· 左河水',
+    foods: ['春饼', '春卷', '萝卜', '咬春'],
+    climate: '立春标志着春季的开始，气温开始回升，但冷暖空气交替频繁，常有"倒春寒"现象。大地开始解冻，蛰虫渐苏。',
+    tempAvg: '0~10°C', rainLevel: 30, tempLevel: 20
+  },
+  {
+    id: 2, season: 'spring', name: '雨水', pinyin: 'Yǔ Shuǐ',
+    date: '2月18-20日', english: 'Rain Water',
+    icon: '🌧️',
+    poem: '好雨知时节，当春乃发生。\n随风潜入夜，润物细无声。',
+    poemSource: '《春夜喜雨》· 杜甫',
+    foods: ['红枣粥', '蜂蜜', '春笋', '韭菜'],
+    climate: '降雨开始增多，冰雪消融，空气湿润。此时节降水形式由雪转雨，故称"雨水"。南方开始进入春耕备耕阶段。',
+    tempAvg: '3~12°C', rainLevel: 45, tempLevel: 25
+  },
+  {
+    id: 3, season: 'spring', name: '惊蛰', pinyin: 'Jīng Zhé',
+    date: '3月5-7日', english: 'Awakening of Insects',
+    icon: '🐛',
+    poem: '微雨众卉新，一雷惊蛰始。\n田家几日闲，耕种从此起。',
+    poemSource: '《观田家》· 韦应物',
+    foods: ['梨', '炒豆', '醪酒', '鸡蛋'],
+    climate: '春雷乍动，惊醒蛰伏冬眠的昆虫。气温回升加快，大部分地区进入春耕大忙季节。江南地区桃花始开，黄鹂鸣叫。',
+    tempAvg: '8~16°C', rainLevel: 50, tempLevel: 35
+  },
+  {
+    id: 4, season: 'spring', name: '春分', pinyin: 'Chūn Fēn',
+    date: '3月20-22日', english: 'Spring Equinox',
+    icon: '⚖️',
+    poem: '日月阳阴两均天，玄鸟不辞桃花寒。\n从来今日竖鸡子，川上良人放纸鸢。',
+    poemSource: '《春分》· 刘长卿',
+    foods: ['春菜', '汤圆', '竖蛋', '野菜'],
+    climate: '昼夜等长，阴阳平衡。此时太阳直射赤道，全球昼夜平分。气候温暖，百花盛开，燕子北归，春意正浓。',
+    tempAvg: '10~20°C', rainLevel: 55, tempLevel: 45
+  },
+  {
+    id: 5, season: 'spring', name: '清明', pinyin: 'Qīng Míng',
+    date: '4月4-6日', english: 'Pure Brightness',
+    icon: '🌿',
+    poem: '清明时节雨纷纷，路上行人欲断魂。\n借问酒家何处有，牧童遥指杏花村。',
+    poemSource: '《清明》· 杜牧',
+    foods: ['青团', '馓子', '清明果', '艾粄'],
+    climate: '气候清爽明朗，草木繁茂，大地一片生机。此时气温稳定在12°C以上，降水增多，正是春耕春种的大好时节。',
+    tempAvg: '12~22°C', rainLevel: 65, tempLevel: 55
+  },
+  {
+    id: 6, season: 'spring', name: '谷雨', pinyin: 'Gǔ Yǔ',
+    date: '4月19-21日', english: 'Grain Rain',
+    icon: '🌾',
+    poem: '谷雨如丝复似尘，煮瓶浮蜡正尝新。\n牡丹破萼樱桃熟，未许飞花减却春。',
+    poemSource: '《晚春田园杂兴》· 范成大',
+    foods: ['谷雨茶', '香椿', '鲈鱼', '菠菜'],
+    climate: '雨生百谷，降水明显增加，是春季最后一个节气。此时寒潮基本结束，气温升高加快，谷类作物茁壮成长。',
+    tempAvg: '15~25°C', rainLevel: 75, tempLevel: 60
+  },
+
+  // === SUMMER ===
+  {
+    id: 7, season: 'summer', name: '立夏', pinyin: 'Lì Xià',
+    date: '5月5-7日', english: 'Beginning of Summer',
+    icon: '🌞',
+    poem: '南国似暑北国春，绿秀江淮万木荫。\n时病时虫人撒药，忽寒忽热药搪人。',
+    poemSource: '《立夏》· 左河水',
+    foods: ['立夏蛋', '豌豆饭', '乌米饭', '樱桃'],
+    climate: '夏季开始，气温显著升高，雷雨增多。万物进入旺盛生长期，农作物进入生长旺季。江南地区进入梅雨前期。',
+    tempAvg: '18~28°C', rainLevel: 70, tempLevel: 70
+  },
+  {
+    id: 8, season: 'summer', name: '小满', pinyin: 'Xiǎo Mǎn',
+    date: '5月20-22日', english: 'Grain Buds',
+    icon: '🌿',
+    poem: '夜莺啼绿柳，皓月醒长空。\n最爱垄头麦，迎风笑落红。',
+    poemSource: '《小满》· 欧阳修',
+    foods: ['苦菜', '麦糕', '枇杷', '杨梅'],
+    climate: '夏熟作物籽粒开始饱满但未成熟，故称小满。南方雨水充沛，江河渐满。北方气温可达25°C以上，暑热渐显。',
+    tempAvg: '20~30°C', rainLevel: 75, tempLevel: 75
+  },
+  {
+    id: 9, season: 'summer', name: '芒种', pinyin: 'Máng Zhòng',
+    date: '6月5-7日', english: 'Grain in Ear',
+    icon: '🌾',
+    poem: '艳阳辣辣卸衣装，梅雨潇潇涨柳塘。\n红杏出墙娇欲滴，青梅煮酒论英雄。',
+    poemSource: '《芒种》· 左河水',
+    foods: ['青梅', '芒种面', '绿豆汤', '荔枝'],
+    climate: '有芒作物成熟，也是夏播作物播种的繁忙时节。江淮地区进入梅雨季节，阴雨连绵，空气湿度极大，闷热难耐。',
+    tempAvg: '22~32°C', rainLevel: 85, tempLevel: 80
+  },
+  {
+    id: 10, season: 'summer', name: '夏至', pinyin: 'Xià Zhì',
+    date: '6月21-22日', english: 'Summer Solstice',
+    icon: '☀️',
+    poem: '昼晷已云极，宵漏自此长。\n未及施政教，所忧变炎凉。',
+    poemSource: '《夏至避暑北池》· 韦应物',
+    foods: ['夏至面', '绿豆汤', '荷叶粥', '西瓜'],
+    climate: '北半球白昼最长的一天，太阳直射北回归线。此后白昼渐短。气温高、湿度大，常出现雷阵雨天气，进入盛夏。',
+    tempAvg: '25~35°C', rainLevel: 80, tempLevel: 90
+  },
+  {
+    id: 11, season: 'summer', name: '小暑', pinyin: 'Xiǎo Shǔ',
+    date: '7月6-8日', english: 'Minor Heat',
+    icon: '🔥',
+    poem: '倏忽温风至，因循小暑来。\n竹喧先觉雨，山暗已闻雷。',
+    poemSource: '《小暑六月节》· 元稹',
+    foods: ['莲藕', '黄鳝', '伏羊', '绿豆糕'],
+    climate: '暑热开始但尚未到最热，出梅入伏，进入"三伏天"。高温高湿，雷暴频繁，农作物生长最为旺盛。',
+    tempAvg: '26~36°C', rainLevel: 75, tempLevel: 88
+  },
+  {
+    id: 12, season: 'summer', name: '大暑', pinyin: 'Dà Shǔ',
+    date: '7月22-24日', english: 'Major Heat',
+    icon: '🌡️',
+    poem: '大暑三秋近，林钟九夏移。\n桂轮开子夜，萤火照空时。',
+    poemSource: '《大暑》· 元稹',
+    foods: ['仙草冻', '姜茶', '伏茶', '荔枝', '羊肉'],
+    climate: '一年中最热的时节，极端高温频发。阳光最为强烈，地表热量积累达到顶峰。此时需防暑降温，注意午后雷阵雨。',
+    tempAvg: '28~38°C', rainLevel: 70, tempLevel: 98
+  },
+
+  // === AUTUMN ===
+  {
+    id: 13, season: 'autumn', name: '立秋', pinyin: 'Lì Qiū',
+    date: '8月7-9日', english: 'Beginning of Autumn',
+    icon: '🍂',
+    poem: '乳鸦啼散玉屏空，一枕新凉一扇风。\n睡起秋声无觅处，满阶梧叶月明中。',
+    poemSource: '《立秋》· 刘翰',
+    foods: ['西瓜', '秋桃', '龙眼', '饺子'],
+    climate: '秋季开始，暑热渐退，早晚渐凉。但"秋老虎"仍可能带来短暂高温。阳气渐收，阴气渐长，万物开始从繁茂走向成熟。',
+    tempAvg: '22~32°C', rainLevel: 60, tempLevel: 82
+  },
+  {
+    id: 14, season: 'autumn', name: '处暑', pinyin: 'Chǔ Shǔ',
+    date: '8月22-24日', english: 'End of Heat',
+    icon: '🌤️',
+    poem: '离离暑云散，袅袅凉风起。\n池上秋又来，荷花半成子。',
+    poemSource: '《早秋曲江感怀》· 白居易',
+    foods: ['百合', '银耳', '鸭子', '酸梅汤'],
+    climate: '暑热至此而止，气温明显下降。秋高气爽的天气开始出现，天空云量减少，阳光变得柔和。昼夜温差加大。',
+    tempAvg: '18~28°C', rainLevel: 50, tempLevel: 70
+  },
+  {
+    id: 15, season: 'autumn', name: '白露', pinyin: 'Bái Lù',
+    date: '9月7-9日', english: 'White Dew',
+    icon: '💧',
+    poem: '戍鼓断人行，边秋一雁声。\n露从今夜白，月是故乡明。',
+    poemSource: '《月夜忆舍弟》· 杜甫',
+    foods: ['白露茶', '桂圆', '红薯', '梨膏'],
+    climate: '天气转凉，清晨地面和叶子上凝结出白色露珠。此时冷空气活跃，暖湿气流退却，秋意渐浓，秋高气爽。',
+    tempAvg: '15~25°C', rainLevel: 40, tempLevel: 55
+  },
+  {
+    id: 16, season: 'autumn', name: '秋分', pinyin: 'Qiū Fēn',
+    date: '9月22-24日', english: 'Autumn Equinox',
+    icon: '⚖️',
+    poem: '自古逢秋悲寂寥，我言秋日胜春朝。\n晴空一鹤排云上，便引诗情到碧霄。',
+    poemSource: '《秋词》· 刘禹锡',
+    foods: ['月饼', '桂花酒', '螃蟹', '芋头'],
+    climate: '昼夜再次等长，此后北半球昼短夜长。秋意正浓，丹桂飘香，秋高气爽。北方开始有初霜出现，南方仍温暖宜人。',
+    tempAvg: '12~22°C', rainLevel: 35, tempLevel: 45
+  },
+  {
+    id: 17, season: 'autumn', name: '寒露', pinyin: 'Hán Lù',
+    date: '10月8-9日', english: 'Cold Dew',
+    icon: '🍁',
+    poem: '袅袅凉风动，凄凄寒露零。\n兰衰花始白，荷破叶犹青。',
+    poemSource: '《池上》· 白居易',
+    foods: ['芝麻', '菊花茶', '柿子', '山楂'],
+    climate: '露水更冷，即将凝结为霜。气温进一步下降，北方已入深秋，红叶满山。南方秋意渐浓，冷空气活动更加频繁。',
+    tempAvg: '8~18°C', rainLevel: 30, tempLevel: 35
+  },
+  {
+    id: 18, season: 'autumn', name: '霜降', pinyin: 'Shuāng Jiàng',
+    date: '10月23-24日', english: 'Frost Descent',
+    icon: '🌨️',
+    poem: '停车坐爱枫林晚，霜叶红于二月花。\n远上寒山石径斜，白云生处有人家。',
+    poemSource: '《山行》· 杜牧',
+    foods: ['柿子', '栗子', '羊肉', '白果'],
+    climate: '秋季最后一个节气，开始出现霜冻。气温骤降，草木枯黄，万物萧瑟。北方大地开始封冻，南方秋收进入尾声。',
+    tempAvg: '5~15°C', rainLevel: 25, tempLevel: 25
+  },
+
+  // === WINTER ===
+  {
+    id: 19, season: 'winter', name: '立冬', pinyin: 'Lì Dōng',
+    date: '11月7-8日', english: 'Beginning of Winter',
+    icon: '❄️',
+    poem: '冻笔新诗懒写，寒炉美酒时温。\n醉看墨花月白，恍疑雪满前村。',
+    poemSource: '《立冬》· 李白',
+    foods: ['饺子', '羊肉汤', '膏方', '核桃'],
+    climate: '冬季开始，万物收藏。气温显著下降，北方开始供暖，南方也感受到明显寒意。水开始结冰，土地开始冻结。',
+    tempAvg: '0~10°C', rainLevel: 20, tempLevel: 15
+  },
+  {
+    id: 20, season: 'winter', name: '小雪', pinyin: 'Xiǎo Xuě',
+    date: '11月22-23日', english: 'Minor Snow',
+    icon: '🌨️',
+    poem: '花雪随风不厌看，更多还肯失林峦。\n愁人正在书窗下，一片飞来一片寒。',
+    poemSource: '《小雪》· 戴叔伦',
+    foods: ['糍粑', '腊肉', '冬酿酒', '红枣'],
+    climate: '开始降雪但雪量不大，气温降至0°C左右。北方大地开始被薄雪覆盖，南方也感受到寒意。此时宜腌制腊肉、储存冬菜。',
+    tempAvg: '-3~5°C', rainLevel: 25, tempLevel: 10
+  },
+  {
+    id: 21, season: 'winter', name: '大雪', pinyin: 'Dà Xuě',
+    date: '12月6-8日', english: 'Major Snow',
+    icon: '⛄',
+    poem: '千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。',
+    poemSource: '《江雪》· 柳宗元',
+    foods: ['红薯粥', '羊肉火锅', '腊八蒜', '年糕'],
+    climate: '降雪量增大，地面积雪。北方进入深冬，千里冰封。南方也可能出现降雪。此时是一年进补的最佳时节，宜温补驱寒。',
+    tempAvg: '-8~2°C', rainLevel: 30, tempLevel: 5
+  },
+  {
+    id: 22, season: 'winter', name: '冬至', pinyin: 'Dōng Zhì',
+    date: '12月21-23日', english: 'Winter Solstice',
+    icon: '🌑',
+    poem: '天时人事日相催，冬至阳生春又来。\n刺绣五纹添弱线，吹葭六琯动浮灰。',
+    poemSource: '《小至》· 杜甫',
+    foods: ['汤圆', '饺子', '馄饨', '羊肉', '冬至团'],
+    climate: '北半球白昼最短、黑夜最长的一天。太阳直射南回归线，此后白昼渐长。进入"数九寒天"，是一年中最寒冷时期的开始。',
+    tempAvg: '-10~0°C', rainLevel: 15, tempLevel: 3
+  },
+  {
+    id: 23, season: 'winter', name: '小寒', pinyin: 'Xiǎo Hán',
+    date: '1月5-7日', english: 'Minor Cold',
+    icon: '🥶',
+    poem: '小寒连大吕，欢鹊垒新巢。\n拾食寻河曲，衔柴绕树梢。',
+    poemSource: '《小寒》· 元稹',
+    foods: ['腊八粥', '糯米饭', '菜饭', '黄芽菜'],
+    climate: '气温继续下降但尚未到最冷，进入"三九"前后。北方寒风凛冽，南方湿冷刺骨。大雁开始向北迁徙，喜鹊开始筑巢。',
+    tempAvg: '-12~-2°C', rainLevel: 15, tempLevel: 4
+  },
+  {
+    id: 24, season: 'winter', name: '大寒', pinyin: 'Dà Hán',
+    date: '1月20-21日', english: 'Major Cold',
+    icon: '🧊',
+    poem: '旧雪未及消，新雪又拥户。\n阶前冻银床，檐头冰钟乳。',
+    poemSource: '《大寒吟》· 邵雍',
+    foods: ['八宝饭', '糯米糕', '鸡汤', '腊味'],
+    climate: '一年中最冷的时节，寒潮频发，极端低温。大地冰封，万物蛰伏。但此时阳气已开始暗中萌动，不久后将迎来新的轮回。',
+    tempAvg: '-15~-5°C', rainLevel: 12, tempLevel: 2
+  }
+];
+
+// ===== Season Config =====
+const seasonConfig = {
+  spring: { name: '春季', icon: '🌸', color: 'var(--spring)', desc: '阳气上升，万物复苏，春耕播种的好时节' },
+  summer: { name: '夏季', icon: '☀️', color: 'var(--summer)', desc: '阳气最盛，万物繁茂，生长最为旺盛的季节' },
+  autumn: { name: '秋季', icon: '🍂', color: 'var(--autumn)', desc: '阴气渐长，万物成熟，收获与感恩的季节' },
+  winter: { name: '冬季', icon: '❄️', color: 'var(--winter)', desc: '阴气最盛，万物收藏，休养生息的季节' }
+};
+
+// ===== Get Current Solar Term =====
+function getCurrentTerm() {
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+
+  // Approximate ranges for each term
+  const termRanges = [
+    { id: 1, start: 34, end: 49 },   // 立春
+    { id: 2, start: 49, end: 64 },   // 雨水
+    { id: 3, start: 64, end: 79 },   // 惊蛰
+    { id: 4, start: 79, end: 95 },   // 春分
+    { id: 5, start: 95, end: 110 },  // 清明
+    { id: 6, start: 110, end: 126 }, // 谷雨
+    { id: 7, start: 126, end: 141 }, // 立夏
+    { id: 8, start: 141, end: 156 }, // 小满
+    { id: 9, start: 156, end: 172 }, // 芒种
+    { id: 10, start: 172, end: 187 },// 夏至
+    { id: 11, start: 187, end: 203 },// 小暑
+    { id: 12, start: 203, end: 218 },// 大暑
+    { id: 13, start: 218, end: 234 },// 立秋
+    { id: 14, start: 234, end: 249 },// 处暑
+    { id: 15, start: 249, end: 265 },// 白露
+    { id: 16, start: 265, end: 280 },// 秋分
+    { id: 17, start: 280, end: 296 },// 寒露
+    { id: 18, start: 296, end: 311 },// 霜降
+    { id: 19, start: 311, end: 326 },// 立冬
+    { id: 20, start: 326, end: 340 },// 小雪
+    { id: 21, start: 340, end: 355 },// 大雪
+    { id: 22, start: 355, end: 370 },// 冬至
+    { id: 23, start: 5, end: 20 },   // 小寒 (next year)
+    { id: 24, start: 20, end: 34 },  // 大寒 (next year)
+  ];
+
+  for (let t of termRanges) {
+    if (t.start <= t.end) {
+      if (dayOfYear >= t.start && dayOfYear < t.end) return t.id;
+    } else {
+      // Cross year boundary
+      if (dayOfYear >= t.start || dayOfYear < t.end) return t.id;
+    }
+  }
+  return null;
+}
+
+const currentTermId = getCurrentTerm();
+
+// ===== Render Cards =====
+function renderTerms(terms) {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  const seasons = ['spring', 'summer', 'autumn', 'winter'];
+
+  seasons.forEach(season => {
+    const seasonTerms = terms.filter(t => t.season === season);
+    if (seasonTerms.length === 0) return;
+
+    const config = seasonConfig[season];
+    const section = document.createElement('div');
+    section.className = `season-section active season-${season}`;
+
+    section.innerHTML = `
+      <div class="season-header">
+        <span class="season-icon">${config.icon}</span>
+        <h2>${config.name}之节气</h2>
+        <p class="season-desc">${config.desc}</p>
+      </div>
+      <div class="terms-grid">
+        ${seasonTerms.map((term, i) => createCard(term, i)).join('')}
+      </div>
+    `;
+
+    main.appendChild(section);
+  });
+
+  // Animate cards
+  setTimeout(() => {
+    document.querySelectorAll('.term-card').forEach((card, i) => {
+      setTimeout(() => card.classList.add('visible'), i * 80);
+    });
+  }, 100);
+
+  // Add click listeners
+  document.querySelectorAll('.term-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const termId = parseInt(card.dataset.termId);
+      openModal(termId);
+    });
+  });
+}
+
+function createCard(term, index) {
+  const isCurrent = term.id === currentTermId;
+  return `
+    <div class="term-card ${term.season}-card" data-term-id="${term.id}" style="transition-delay: ${index * 0.1}s">
+      <div class="card-inner">
+        <span class="term-number">${String(term.id).padStart(2, '0')}</span>
+        <div class="card-top">
+          <div>
+            <div class="term-name">${term.icon} ${term.name} ${isCurrent ? '<span class="current-badge">今日节气</span>' : ''}</div>
+            <div class="term-name-cn">${term.pinyin} · ${term.english}</div>
+            <div class="term-date">📅 ${term.date}</div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-label"><span class="icon">📜</span> 诗词</div>
+          <div class="poem-text">${term.poem.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
+          <div class="poem-source">${term.poemSource}</div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-label"><span class="icon">🍽️</span> 民俗食物</div>
+          <div class="food-list">
+            ${term.foods.map(f => `<span class="food-tag">${f}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-label"><span class="icon">🌡️</span> 气候变化</div>
+          <div class="climate-text">${term.climate.substring(0, 60)}...</div>
+          <div class="climate-bar">
+            <span class="climate-bar-label">🌡 温度</span>
+            <div class="climate-bar-track"><div class="climate-bar-fill temp-fill" style="width:${term.tempLevel}%"></div></div>
+          </div>
+          <div class="climate-bar">
+            <span class="climate-bar-label">💧 降水</span>
+            <div class="climate-bar-track"><div class="climate-bar-fill rain-fill" style="width:${term.rainLevel}%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== Modal =====
+function openModal(termId) {
+  const term = solarTerms.find(t => t.id === termId);
+  if (!term) return;
+
+  const config = seasonConfig[term.season];
+  const modal = document.getElementById('modalOverlay');
+  const body = document.getElementById('modalBody');
+
+  body.innerHTML = `
+    <div class="modal-season-icon">${term.icon}</div>
+    <div class="modal-term-name" style="color:${config.color}">${term.name}</div>
+    <div class="modal-term-sub">${term.pinyin} · ${term.english} · ${term.date}</div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-section">
+      <h3><span class="icon">📜</span> 诗词赏析</h3>
+      <div class="modal-poem">
+        ${term.poem.split('\n').map(l => `<div>${l}</div>`).join('')}
+        <span class="source">—— ${term.poemSource}</span>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3><span class="icon">🍽️</span> 民俗食物</h3>
+      <div class="modal-foods">
+        ${term.foods.map(f => `<span class="modal-food-tag">${f}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3><span class="icon">🌡️</span> 气候变化</h3>
+      <div class="modal-climate">${term.climate}</div>
+      <div class="modal-climate-stats">
+        <div class="stat-item">
+          <div class="stat-value">${term.tempAvg}</div>
+          <div class="stat-label">平均气温</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">${term.rainLevel}%</div>
+          <div class="stat-label">降水指数</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">${term.tempLevel}°</div>
+          <div class="stat-label">体感温度</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">${term.season === 'spring' ? '生发' : term.season === 'summer' ? '繁盛' : term.season === 'autumn' ? '收敛' : '闭藏'}</div>
+          <div class="stat-label">物候特征</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3><span class="icon">📋</span> 节气养生</h3>
+      <div class="modal-climate">${getHealthTip(term)}</div>
+    </div>
+  `;
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function getHealthTip(term) {
+  const tips = {
+    1: '立春宜养肝，多吃辛温发散之物，如韭菜、葱、蒜等，适当运动以助阳气升发。',
+    2: '雨水时节宜健脾祛湿，多食山药、薏米、红枣，注意保暖防寒。',
+    3: '惊蛰宜养肝护脾，多吃清淡食物，如菠菜、芹菜，早睡早起以顺应阳气升发。',
+    4: '春分时节阴阳平衡，宜保持心情舒畅，饮食以平补为主，如枸杞、山药。',
+    5: '清明宜踏青郊游，舒畅情志，饮食宜清淡，多食荠菜、菠菜等时令蔬菜。',
+    6: '谷雨宜养脾，多食祛湿之物如薏米、赤小豆，注意防过敏和关节疼痛。',
+    7: '立夏宜养心，多吃红色食物如番茄、红枣，适当午休以养心气。',
+    8: '小满宜清热利湿，多吃苦味食物如苦瓜、莲子，避免贪凉饮冷。',
+    9: '芒种宜防暑祛湿，饮食宜清淡易消化，多喝绿豆汤、酸梅汤解暑。',
+    10: '夏至宜养心清热，多食瓜果蔬菜，避免正午暴晒，注意补充水分。',
+    11: '小暑宜清热解暑，可食荷叶、冬瓜、西瓜等，避免过度出汗。',
+    12: '大暑宜防暑降温，饮食宜清淡，可适当进补清暑益气之品如西洋参。',
+    13: '立秋宜养阴润燥，多吃梨、百合、银耳，逐渐减少寒凉食物。',
+    14: '处暑宜健脾润肺，可食鸭肉、百合、蜂蜜，注意防秋燥。',
+    15: '白露宜养肺润燥，多食芝麻、核桃、蜂蜜，注意添衣保暖。',
+    16: '秋分宜阴阳平衡，饮食宜润燥生津，如梨、藕、百合，保持情绪稳定。',
+    17: '寒露宜养阴防燥，多食温热食物如羊肉、红枣，注意足部保暖。',
+    18: '霜降宜健脾养胃，多食柿子、栗子、山药，注意保暖防寒。',
+    19: '立冬宜温补养肾，多食羊肉、核桃、黑豆，早睡晚起以养阳气。',
+    20: '小雪宜温阳散寒，多食温热食物如姜茶、桂圆，注意头部和足部保暖。',
+    21: '大雪宜补肾温阳，多食羊肉、枸杞、核桃，适当进补以抵御严寒。',
+    22: '冬至宜大补，多食饺子、汤圆、羊肉，是一年中最重要的进补时节。',
+    23: '小寒宜温补驱寒，多食糯米、羊肉、姜汤，注意防寒保暖。',
+    24: '大寒宜温阳固本，多食温热滋补之物，早睡晚起，少出户外活动。'
+  };
+  return tips[term.id] || '';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ===== Event Listeners =====
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Season Navigation
+document.querySelectorAll('.season-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.season-btn').forEach(b => {
+      b.classList.remove('active', 'active-spring', 'active-summer', 'active-autumn', 'active-winter');
+    });
+
+    const season = btn.dataset.season;
+    if (season === 'all') {
+      btn.classList.add('active');
+      renderTerms(solarTerms);
+    } else {
+      btn.classList.add(`active-${season}`);
+      renderTerms(solarTerms.filter(t => t.season === season));
+    }
+  });
+});
+
+// ===== Particles =====
+function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.speedY = (Math.random() - 0.5) * 0.3;
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.fadeSpeed = Math.random() * 0.005 + 0.002;
+      this.growing = Math.random() > 0.5;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+
+      if (this.growing) {
+        this.opacity += this.fadeSpeed;
+        if (this.opacity >= 0.6) this.growing = false;
+      } else {
+        this.opacity -= this.fadeSpeed;
+        if (this.opacity <= 0.05) this.reset();
+      }
+
+      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+        this.reset();
+      }
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(212, 168, 83, ${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+}
+
+// ===== Init =====
+initParticles();
+renderTerms(solarTerms);
+</script>
+</body>
+</html>

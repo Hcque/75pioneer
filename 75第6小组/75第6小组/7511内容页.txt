@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI在校园 - 智慧教育新时代</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面整体背景 - 科技蓝渐变 */
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #112d4e 50%, #19456b 100%);
+            color: #e6f1ff;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* 返回主页按钮 - 固定定位 */
+        .back-home {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3291ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(50, 145, 255, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-home:hover {
+            background: #0070e0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(50, 145, 255, 0.6);
+        }
+
+        /* 标题区域 */
+        .page-header {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(50, 145, 255, 0.6);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #a8b2d3;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 科技装饰线 */
+        .line {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #3291ff, #60a5fa);
+            margin: 20px auto;
+            border-radius: 3px;
+        }
+
+        /* 卡片布局 - 科技感模块 */
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(50, 145, 255, 0.2);
+            border-radius: 18px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #3291ff;
+            box-shadow: 0 12px 35px rgba(50, 145, 255, 0.25);
+        }
+
+        /* 卡片图标 */
+        .card-icon {
+            font-size: 40px;
+            color: #3291ff;
+            margin-bottom: 20px;
+        }
+
+        /* 卡片标题 */
+        .card-title {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        /* 卡片内容 */
+        .card-text {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        /* 重点高亮文字 */
+        .highlight {
+            color: #3291ff;
+            font-weight: bold;
+        }
+
+        /* 底部版权 */
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            color: #8892b0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回主页超链接按钮 -->
+    <a href="../index.html" class="back-home" target="_self">← 返回主页</a>
+
+    <div class="container">
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <h1 class="page-title">AI在校园 · 智慧学习新生态</h1>
+            <div class="line"></div>
+            <p class="subtitle">人工智能技术正在全面革新校园教学、管理与学习模式，让教育更高效、更智能、更个性化</p>
+        </div>
+
+        <!-- 三大功能模块 -->
+        <div class="card-group">
+            <!-- 智能批改作业 -->
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3 class="card-title">智能批改作业</h3>
+                <p class="card-text">
+                    AI作业批改系统可<span class="highlight">自动识别客观题与主观题</span>，秒级完成批改与评分，大幅减轻教师工作量。
+                    系统自动生成错题分析、知识点掌握报告，让教师精准掌握学情，让学生快速定位薄弱环节，实现高效教学闭环。
+                </p>
+            </div>
+
+            <!-- 人脸识别考勤 -->
+            <div class="card">
+                <div class="card-icon">📷</div>
+                <h3 class="card-title">人脸识别考勤</h3>
+                <p class="card-text">
+                    校园<span class="highlight">无感刷脸考勤</span>替代传统点名，1秒快速识别，记录精准无误。
+                    系统自动同步考勤数据至管理后台，支持缺勤实时提醒，提升校园管理效率，保障学生出勤安全，打造智能化校园管理体系。
+                </p>
+            </div>
+
+            <!-- 个性化学习推荐 -->
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3 class="card-title">个性化学习推荐</h3>
+                <p class="card-text">
+                    基于AI算法分析学生学习数据，<span class="highlight">智能推送专属学习内容</span>、习题与课程。
+                    针对薄弱知识点强化训练，优势能力拓展提升，真正实现因材施教，让每个学生都拥有专属学习路径。
+                </p>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            © 2025 智慧校园 · AI赋能教育创新
+        </div>
+    </div>
+</body>
+</html>

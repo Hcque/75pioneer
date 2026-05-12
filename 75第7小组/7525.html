@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科学救助流浪动物 | 动物伙伴与生态保护</title>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 蓝色科技风基础样式 */
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d1b36 100%);
+            color: #e6f1ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 科技背景网格线 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(23, 59, 117, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(23, 59, 117, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 返回主页按钮 - 固定定位 */
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+            background: linear-gradient(90deg, #1d4ed8, #2563eb);
+        }
+
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            margin: 80px 0 40px;
+            padding: 30px;
+            background: rgba(15, 32, 64, 0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #a8b2d3;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 内容板块通用样式 */
+        .section {
+            margin-bottom: 50px;
+            padding: 35px;
+            background: rgba(15, 32, 64, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #60a5fa;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #3b82f6;
+        }
+
+        /* 科学救助步骤 */
+        .rescue-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: rgba(23, 42, 82, 0.5);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            background: rgba(30, 58, 112, 0.6);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #3b82f6;
+            color: white;
+            text-align: center;
+            line-height: 35px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .step-title {
+            color: #93c5fd;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* 动物图鉴样式 */
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .animal-card {
+            background: rgba(23, 42, 82, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .animal-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .animal-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .animal-info {
+            padding: 20px;
+        }
+
+        .animal-name {
+            color: #60a5fa;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .animal-feature {
+            color: #a8b2d3;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* 领养宣传样式 */
+        .adopt-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .adopt-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(30, 58, 112, 0.3);
+            border-radius: 8px;
+        }
+
+        .adopt-icon {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        .highlight {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            background: rgba(15, 32, 64, 0.7);
+            border-radius: 15px 15px 0 0;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 25px 15px;
+            }
+            
+            .back-home {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回主页按钮 -->
+    <a href="7538.html" class="back-home">
+        <i class="fas fa-home"></i> 返回主页
+    
+    </a>
+
+    <div class="container">
+        <!-- 页面头部 -->
+        <header class="page-header">
+            <h1 class="page-title">身边的流浪动物：科学救助与守护</h1>
+            <p class="page-subtitle">用科学的方式关爱流浪猫狗，制作校园/社区流浪动物图鉴，传递领养代替购买的理念，守护生态平衡与生命温暖</p>
+        </header>
+
+        <!-- 科学救助流浪猫狗板块 -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-hand-holding-heart"></i> 如何科学救助流浪猫狗？
+            </h2>
+            <div class="rescue-steps">
+                <div class="step-card">
+                    <span class="step-number">1</span>
+                    <h3 class="step-title">安全接触，避免惊吓</h3>
+                    <p>缓慢靠近流浪动物，轻声呼唤，不要直接伸手触摸。若动物表现出恐惧、攻击性，保持距离，避免被抓伤咬伤。</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">2</span>
+                    <h3 class="step-title">基础救助，应急处理</h3>
+                    <p>提供干净饮用水和温和食物；受伤动物不要自行处理伤口，用纸箱平稳安置，及时联系宠物医院。</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">3</span>
+                    <h3 class="step-title">联系专业机构</h3>
+                    <p>联系本地动物救助站、流浪动物保护协会，切勿随意遗弃二次伤害，让专业人士进行绝育、疫苗、救治。</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-number">4</span>
+                    <h3 class="step-title">做好防护，保障健康</h3>
+                    <p>接触流浪动物后及时洗手消毒，孕妇、儿童、免疫力低下人群避免直接接触未免疫的流浪动物。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 校园/社区流浪动物图鉴板块 -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i> 校园/社区流浪动物图鉴
+            </h2>
+            <div class="animal-grid">
+                <!-- 猫咪图鉴 -->
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1514888264486-165744819627?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="流浪橘猫" class="animal-img">
+                    <div class="animal-info">
+                        <h3 class="animal-name">橘色流浪猫</h3>
+                        <p class="animal-feature">性格温顺，食欲较好，校园常见流浪猫，适应能力极强</p>
+                    </div>
+                </div>
+
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="流浪狸花猫" class="animal-img">
+                    <div class="animal-info">
+                        <h3 class="animal-name">狸花猫</h3>
+                        <p class="animal-feature">本土品种，身手敏捷，警惕性高，捕鼠能力强</p>
+                    </div>
+                </div>
+
+                <!-- 狗狗图鉴 -->
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="中华田园犬" class="animal-img">
+                    <div class="animal-info">
+                        <h3 class="animal-name">中华田园犬</h3>
+                        <p class="animal-feature">忠诚护主，免疫力强，社区常见流浪犬，通人性</p>
+                    </div>
+                </div>
+
+                <div class="animal-card">
+                    <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="小型混血流浪犬" class="animal-img">
+                    <div class="animal-info">
+                        <h3 class="animal-name">小型混血犬</h3>
+                        <p class="animal-feature">体型小巧，性格亲人，适合室内饲养，流浪群体中占比高</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 领养代替购买板块 -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-paw"></i> 领养代替购买 · 用爱终止流浪
+            </h2>
+            <div class="adopt-content">
+                <div class="adopt-point">
+                    <i class="fas fa-check-circle adopt-icon"></i>
+                    <div>
+                        <h3>拯救生命，功德无量</h3>
+                        <p>每一次领养，都是在给流浪动物一个家，减少流浪动物数量，维护社区生态环境。</p>
+                    </div>
+                </div>
+                <div class="adopt-point">
+                    <i class="fas fa-check-circle adopt-icon"></i>
+                    <div>
+                        <h3>领养动物更懂得感恩</h3>
+                        <p>经历过流浪的猫狗，格外珍惜家庭的温暖，忠诚度极高，会成为你最贴心的伙伴。</p>
+                    </div>
+                </div>
+                <div class="adopt-point">
+                    <i class="fas fa-check-circle adopt-icon"></i>
+                    <div>
+                        <h3>拒绝买卖，抵制无序繁殖</h3>
+                        <p>商业繁殖会导致大量品种缺陷，同时催生更多流浪动物，<span class="highlight">领养是最环保、最负责任的选择</span>。</p>
+                    </div>
+                </div>
+                <div class="adopt-point">
+                    <i class="fas fa-check-circle adopt-icon"></i>
+                    <div>
+                        <h3>领养流程规范，零费用/低费用</h3>
+                        <p>正规救助站的流浪动物均已完成绝育、疫苗、驱虫，领养无需高额费用。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>关爱动物伙伴 · 守护生态平衡 | 科学救助 · 领养代替购买</p>
+            <p style="margin-top: 10px; color: #64748b; font-size: 0.9rem;">© 2025 动物保护公益宣传平台</p>
+        </footer>
+    </div>
+</body>
+</html>

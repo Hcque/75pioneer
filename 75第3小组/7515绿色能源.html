@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来城市与AI智能 - 零碳城市概念</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0a192f;
+            --secondary-color: #172a46;
+            --accent-color: #64ffda;
+            --text-color: #e6f1ff;
+            --highlight-color: #00a8ff;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+        }
+        
+        .bg-glass {
+            background: rgba(23, 42, 70, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+        
+        .text-accent {
+            color: var(--accent-color);
+        }
+        
+        .border-accent {
+            border-color: var(--accent-color);
+        }
+        
+        .btn-primary {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary:hover {
+            color: var(--primary-color);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::before {
+            left: 0;
+        }
+        
+        .card {
+            background-color: var(--secondary-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        #city-model {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(100, 255, 218, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .highlight-text {
+            color: var(--highlight-color);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(100, 255, 218, 0.1);
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .ai-panel {
+            background-color: rgba(10, 25, 47, 0.8);
+            border: 1px solid rgba(0, 168, 255, 0.3);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--highlight-color));
+        }
+        
+        .data-chart {
+            height: 120px;
+            background-color: rgba(10, 25, 47, 0.5);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-chart::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: var(--width, 70%);
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--highlight-color));
+            animation: dataAnimation 2s ease-in-out infinite;
+        }
+        
+        @keyframes dataAnimation {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 80%;
+            }
+            100% {
+                width: 60%;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 168, 255, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 168, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 168, 255, 0);
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            #city-model {
+                height: 300px;
+            }
+            
+            .card-img {
+                height: 150px;
+            }
+        }
+        
+        /* 加载动画 */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-circle {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(100, 255, 218, 0.3);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--primary-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body class="grid-pattern">
+    <!-- 加载动画 -->
+    <div class="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 w-full bg-glass z-50 py-4">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-accent">
+                <span class="text-white">未来</span>城市
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#overview" class="hover:text-accent transition-colors">城市概览</a>
+                <a href="#solar-cars" class="hover:text-accent transition-colors">太阳能汽车</a>
+                <a href="#wind-towers" class="hover:text-accent transition-colors">风力发电塔</a>
+                <a href="#ai-system" class="hover:text-accent transition-colors">AI智能系统</a>
+            </div>
+            <a href="index.html" class="btn-primary">返回主页</a>
+        </div>
+    </nav>
+
+    <!-- 头部横幅 -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-doubao-search-sign.byteimg.com/labis/69cecc90bb982868db9c2e64ca227a0b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=GFG%2F%2BukZnSxp61EMCAmt8%2FnOe6s%3D" 
+                 alt="未来城市" 
+                 class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-primary-color"></div>
+        </div>
+        <div class="container mx-auto px-4 md:px-6 z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">未来城市与<span class="text-accent">AI智能</span></h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">探索零碳排放的未来城市模型，融合太阳能汽车、风力发电塔和AI智能管理系统</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#overview" class="btn-primary">探索城市模型</a>
+                <a href="#solar-cars" class="btn-primary">了解绿色交通</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#overview" class="text-accent text-4xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- 城市概览 -->
+    <section id="overview" class="py-20">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="section-title text-3xl md:text-4xl font-bold">零碳城市<span class="text-accent">概览</span></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="mb-6">零碳城市是指最大限度地减少温室气体排放的环保型城市，通过"零碳交通"、"零碳建筑"、"零碳能源"和"零碳家庭"等系统的节能化、环保化实现。这一概念的提出源于全球气候变暖的严峻挑战，旨在通过技术创新和生活方式转变，构建与自然和谐共生的城市生态系统。</p>
+                    <p class="mb-6">截至2019年，城市占全球能源消耗的三分之二，产生了70%的能源相关温室气体排放。随着全球城市化进程加速，预计到2050年，全球70%的人口将居住在城市，城市减排对缓解气候变化具有关键作用。</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-start">
+                            <div class="feature-icon">
+                                <i class="fas fa-solar-panel"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">可再生能源</h4>
+                                <p>太阳能、风能等清洁能源占城市能源供应的80%以上</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="feature-icon">
+                                <i class="fas fa-car-electric"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">绿色交通</h4>
+                                <p>电动和太阳能汽车、智能公共交通系统覆盖全城</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="feature-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">节能建筑</h4>
+                                <p>绿色建筑标准，智能温控系统，减少能源消耗</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-2">AI智能管理</h4>
+                                <p>人工智能优化城市资源分配，实时监控环境参数</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="city-model" class="rounded-lg shadow-lg">
+                    <!-- Three.js 3D模型将在这里渲染 -->
+                    <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f8fbcb6b422d4ec8aef5b9c10888dcff~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202604241120587539A95A9BA2B1EF1D44&rrcfp=f06b921b&x-expires=1779592905&x-signature=red7P0rVKDqUC%2BFhjkwkxwBg5MA%3D" 
+                         alt="未来零碳城市鸟瞰图" 
+                         class="w-full h-full object-cover rounded-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 太阳能汽车 -->
+    <section id="solar-cars" class="py-20 bg-secondary-color">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="section-title text-3xl md:text-4xl font-bold">太阳能<span class="text-accent">汽车</span></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p26-doubao-search-sign.byteimg.com/labis/b9cb7e4ff7d17247c6401e7ef636bfc1~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=V89Yrh%2FEpuI%2FasBrMyRrHyGXi6A%3D" alt="太阳能汽车1">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">城市太阳能通勤车</h4>
+                                <p>适合城市日常通勤，车顶配备高效太阳能电池板，日均发电量8-10度，可行驶80公里。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/5221b1f616f3bbdca5866dbdd753f59c~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=8i2cOxFiA04eg6J5zcmANT4jOgk%3D" alt="太阳能汽车2">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">太阳能赛车</h4>
+                                <p>采用轻量化设计和高效太阳能转化技术，最高时速可达170公里，展示了太阳能技术的极限潜力。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p11-doubao-search-sign.byteimg.com/labis/9215177ca766086d71cca4cd9641ba28~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=WGsJmjKIwAdz9ZmmM9Hj50nOoOY%3D" alt="太阳能汽车3">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">长途太阳能汽车</h4>
+                                <p>配备更大面积的太阳能电池板和高效储能系统，可实现长途旅行，减少对传统充电设施的依赖。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/1aa3ab4244064a64bce3de2f68e97c2a~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=0nHBPA2ORrWq%2FXHgEYTdIU0R2o0%3D" alt="太阳能汽车4">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">未来概念太阳能车</h4>
+                                <p>融合最新科技的概念车型，采用纳米材料太阳能板，车身集成智能能源管理系统，实现能源自给自足。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h3 class="text-2xl font-semibold mb-4">技术<span class="text-accent">突破</span></h3>
+                    <p class="mb-6">太阳能汽车是未来城市绿色交通的重要组成部分。最新的钙钛矿-晶硅叠层太阳能膜技术实现了量产突破，每平方米发电功率达430W，比传统车顶光伏提高了一倍多。</p>
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold mb-2">核心优势</h4>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><span class="highlight-text">高效发电：</span>晒6小时可补能12.6度，增加续航208公里</li>
+                            <li><span class="highlight-text">大面积覆盖：</span>车身覆盖面积达5.2㎡，最大化太阳能收集</li>
+                            <li><span class="highlight-text">弱光适应：</span>阴天/树荫环境下发电效率仍保持68%</li>
+                            <li><span class="highlight-text">自清洁功能：</span>特殊涂层设计，沙尘暴后自清洁效率达92%</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold mb-2">环境影响</h4>
+                        <p>太阳能汽车的广泛应用将显著减少城市碳排放，预计到2030年，太阳能汽车将占新能源市场18%份额，每年可减少碳排放超过1亿吨。同时，太阳能汽车的普及将改变城市能源结构，使充电桩利用率优化，电网负荷更加均衡。</p>
+                    </div>
+                    <a href="#" class="btn-primary inline-block">了解更多技术细节</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 风力发电塔 -->
+    <section id="wind-towers" class="py-20">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="section-title text-3xl md:text-4xl font-bold">风力发电<span class="text-accent">塔</span></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">创新<span class="text-accent">设计</span></h3>
+                    <p class="mb-6">风力发电塔是未来零碳城市的能源支柱。最新的预应力构架式风塔技术突破了传统塔筒的高度限制，能够捕捉更高空处更强劲、更稳定的风能，显著提高发电效率。</p>
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold mb-2">技术特点</h4>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><span class="highlight-text">高度突破：</span>全球首台160米预应力构架式风塔，比传统塔筒高50%以上</li>
+                            <li><span class="highlight-text">结构创新：</span>采用四点式基础结构，占地面积仅6-15平方米，节约土地资源</li>
+                            <li><span class="highlight-text">安全可靠：</span>塔架设计寿命超25年，整体结构刚度提升约30%</li>
+                            <li><span class="highlight-text">绿色环保：</span>全生命周期免维护，塔架可回收再利用</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold mb-2">智能运维</h4>
+                        <p>结合AI技术，风力发电塔实现了智能监控和预测性维护。通过植入200-300个应变传感器，实时监测应力分布，提前预警潜在问题，确保风塔安全稳定运行。</p>
+                    </div>
+                    <a href="#" class="btn-primary inline-block">探索技术创新</a>
+                </div>
+                <div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1011292200805597246~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=FTFOev6S6s44M7Ply24%2F5GH4h7k%3D" alt="风力发电塔1">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">传统风力发电塔</h4>
+                                <p>广泛应用的三叶片风力发电塔，是目前最成熟的风力发电技术。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/964171006502502432~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=62o7VWJqsBZYuOcBlMN7f1Jz8Ik%3D" alt="风力发电塔2">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">低风速区风力发电</h4>
+                                <p>适用于风速较低地区的高效风力发电技术，扩大了风电的应用范围。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/954398229326462986~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=ITSNGZ0aUYGe0w%2FLl1kziSYYv2s%3D" alt="风力发电塔3">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">风光互补系统</h4>
+                                <p>结合太阳能和风能的互补发电系统，提高了可再生能源的稳定性和可靠性。</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img">
+                                <img src="https://p26-doubao-search-sign.byteimg.com/labis/059000aaea84641dd7be9472fc61cd00~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792552874&x-signature=vnDGO%2F0zt%2FWyGAZrIN4TJSzWiKY%3D" alt="风力发电塔4">
+                            </div>
+                            <div class="p-4">
+                                <h4 class="text-xl font-semibold mb-2">风力发电场</h4>
+                                <p>大规模风力发电场，通过集群效应提高发电效率，降低成本，为城市提供稳定的清洁能源。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI智能管理系统 -->
+    <section id="ai-system" class="py-20 bg-secondary-color">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="section-title text-3xl md:text-4xl font-bold">AI智能<span class="text-accent">管理系统</span></h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f345a6869525435c8aeb714400e58dad~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202604241120587539A95A9BA2B1EF1D44&rrcfp=f06b921b&x-expires=1779592911&x-signature=rKIIDLlsQGKxrspL4mYxP%2B5n7IY%3D" 
+                         alt="城市AI智能管理系统" 
+                         class="w-full rounded-lg shadow-lg">
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h3 class="text-2xl font-semibold mb-4">智能<span class="text-accent">城市大脑</span></h3>
+                    <p class="mb-6">AI智能管理系统是未来零碳城市的核心神经系统，通过整合城市各类数据，实现资源的智能调度和优化配置，大幅提高城市运行效率，减少能源浪费。</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                        <div class="ai-panel">
+                            <h4 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-traffic-light mr-2 text-accent"></i>
+                                智能交通管理
+                            </h4>
+                            <p class="mb-4">实时监控交通流量，智能调节红绿灯时间，优化路线规划，减少交通拥堵和排放。</p>
+                            <div class="data-chart" style="--width: 75%"></div>
+                        </div>
+                        <div class="ai-panel">
+                            <h4 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-bolt mr-2 text-accent"></i>
+                                能源智能分配
+                            </h4>
+                            <p class="mb-4">根据用电需求动态调整能源分配，平衡电网负荷，最大化利用可再生能源。</p>
+                            <div class="data-chart" style="--width: 60%"></div>
+                        </div>
+                        <div class="ai-panel">
+                            <h4 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-leaf mr-2 text-accent"></i>
+                                环境监测预警
+                            </h4>
+                            <p class="mb-4">24小时监测空气质量、噪音水平等环境参数，及时预警并采取应对措施。</p>
+                            <div class="data-chart" style="--width: 85%"></div>
+                        </div>
+                        <div class="ai-panel">
+                            <h4 class="text-xl font-semibold mb-2 flex items-center">
+                                <i class="fas fa-hospital mr-2 text-accent"></i>
+                                应急响应系统
+                            </h4>
+                            <p class="mb-4">AI辅助决策系统，在紧急情况下快速制定最优应对方案，提高救援效率。</p>
+                            <div class="data-chart" style="--width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="text-xl font-semibold mb-2">技术亮点</h4>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><span class="highlight-text">实时数据分析：</span>处理PB级城市数据，响应时间小于0.2毫秒</li>
+                            <li><span class="highlight-text">预测性维护：</span>通过机器学习预测设备故障，提前进行维护</li>
+                            <li><span class="highlight-text">自适应优化：</span>系统持续学习和优化，不断提高城市运行效率</li>
+                            <li><span class="highlight-text">隐私保护：</span>采用联邦学习技术，在保护隐私的同时实现数据共享</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn-primary inline-block">体验系统演示</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 未来展望 -->
+    <section class="py-20">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <h2 class="section-title text-3xl md:text-4xl font-bold mx-auto">未来<span class="text-accent">展望</span></h2>
+            <p class="max-w-3xl mx-auto mb-12">零碳城市的建设是一个系统工程，需要技术创新、政策支持和公众参与的协同推进。随着太阳能汽车、风力发电塔和AI智能管理系统等技术的不断发展，零碳城市的愿景正在逐步变为现实。</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-glass p-8 rounded-lg">
+                    <div class="text-4xl text-accent mb-4">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">2030年</h3>
+                    <p>全球100个城市实现碳中和，太阳能汽车占新能源汽车市场18%，可再生能源占城市能源供应50%以上。</p>
+                </div>
+                <div class="bg-glass p-8 rounded-lg">
+                    <div class="text-4xl text-accent mb-4">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">2040年</h3>
+                    <p>大部分发达国家城市实现零碳排放，智能交通系统全面普及，AI城市管理系统成为标配。</p>
+                </div>
+                <div class="bg-glass p-8 rounded-lg">
+                    <div class="text-4xl text-accent mb-4">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">2050年</h3>
+                    <p>全球主要城市基本实现零碳排放，形成可持续发展的城市生态系统，人与自然和谐共生。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 bg-secondary-color">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold text-accent">
+                        <span class="text-white">未来</span>城市
+                    </a>
+                    <p class="mt-2">探索零碳排放的未来城市模型</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-accent transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-accent transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-accent transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-accent transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <hr class="border-gray-700 my-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 未来城市项目. 保留所有权利.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-accent transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-accent transition-colors">使用条款</a>
+                    <a href="#" class="hover:text-accent transition-colors">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 加载动画
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.querySelector('.loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // 滚动动画
+        document.addEventListener('DOMContentLoaded', function() {
+            ScrollReveal().reveal('.section-title', {
+                distance: '50px',
+                origin: 'left',
+                duration: 1000,
+                delay: 200
+            });
+            
+            ScrollReveal().reveal('.card', {
+                distance: '20px',
+                origin: 'bottom',
+                duration: 800,
+                interval: 200
+            });
+            
+            ScrollReveal().reveal('.feature-icon', {
+                distance: '30px',
+                origin: 'top',
+                duration: 800,
+                interval: 100
+            });
+            
+            ScrollReveal().reveal('.ai-panel', {
+                distance: '20px',
+                origin: 'right',
+                duration: 800,
+                interval: 200
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+
+        // 3D城市模型（简化版，实际项目中可使用Three.js加载真实3D模型）
+        function initCityModel() {
+            // 这里是Three.js代码，由于复杂度限制，这里只是一个占位符
+            // 实际项目中可以加载真实的3D城市模型
+            console.log('3D城市模型初始化');
+        }
+
+        // 数据图表动画
+        document.querySelectorAll('.data-chart').forEach(chart => {
+            const randomWidth = Math.floor(Math.random() * 40) + 50; // 50% - 90%
+            chart.style.setProperty('--width', randomWidth + '%');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

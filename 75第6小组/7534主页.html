@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 探索者 - 人工智能知识库</title>
+    <style>
+        /* ==================== 全局重置 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --accent: #00cec9;
+            --accent-glow: #00fff7;
+            --dark: #0a0a1a;
+            --dark-card: rgba(15, 15, 35, 0.85);
+            --text: #e0e0ff;
+            --text-muted: #8888aa;
+            --gradient-1: linear-gradient(135deg, #6c5ce7, #00cec9);
+            --gradient-2: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            --gradient-3: linear-gradient(135deg, #00cec9, #6c5ce7, #fd79a8);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ==================== 粒子画布 ==================== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(0, 206, 201, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(253, 121, 168, 0.08) 0%, transparent 50%),
+                        var(--dark);
+        }
+
+        /* ==================== 导航栏 ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            height: 60px;
+            background: rgba(10, 10, 26, 0.95);
+            box-shadow: 0 4px 30px rgba(108, 92, 231, 0.2);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brain-icon {
+            width: 42px;
+            height: 42px;
+            position: relative;
+            animation: brainFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes brainFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(-2deg); }
+            75% { transform: translateY(2px) rotate(2deg); }
+        }
+
+        .brain-icon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 8px rgba(108, 92, 231, 0.6));
+        }
+
+        .brain-icon .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--primary-light);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulseRing 2s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        .nav-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::before {
+            width: 60%;
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+            background: rgba(0, 206, 201, 0.1);
+        }
+
+        .nav-links a.active::before {
+            width: 60%;
+        }
+
+        .nav-btn {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 25px;
+            background: var(--gradient-1);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(108, 92, 231, 0.6);
+        }
+
+        /* ==================== 滚动公告条 ==================== */
+        .ticker-wrap {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: linear-gradient(90deg, rgba(108, 92, 231, 0.15), rgba(0, 206, 201, 0.15), rgba(108, 92, 231, 0.15));
+            border-bottom: 1px solid rgba(108, 92, 231, 0.2);
+            height: 38px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .ticker-label {
+            position: relative;
+            z-index: 2;
+            background: var(--gradient-1);
+            color: white;
+            padding: 4px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+            padding-right: 26px;
+            flex-shrink: 0;
+        }
+
+        .ticker-label .emoji {
+            margin-right: 4px;
+        }
+
+        .ticker {
+            display: flex;
+            animation: tickerScroll 40s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 50px;
+            font-size: 0.88rem;
+            color: var(--text);
+            opacity: 0.9;
+        }
+
+        .ticker-item .dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 6px var(--accent-glow);
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ==================== 主内容区 ==================== */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 108px;
+        }
+
+        /* ==================== Hero 区域 ==================== */
+        .hero {
+            min-height: calc(100vh - 108px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 20px;
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-badge .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: livePulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 4px var(--accent); }
+            50% { opacity: 0.4; box-shadow: 0 0 12px var(--accent); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(108, 92, 231, 0.6);
+        }
+
+        .btn-secondary {
+            padding: 14px 36px;
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            border-radius: 50px;
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary-light);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(108, 92, 231, 0.2);
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== 统计区域 ==================== */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 40px;
+            margin-top: 20px;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ==================== 功能卡片区 ==================== */
+        .features-section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            border-radius: 20px;
+            padding: 36px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(108, 92, 231, 0.4);
+            box-shadow: 0 20px 60px rgba(108, 92, 231, 0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* ==================== 知识卡片轮播 ==================== */
+        .knowledge-section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .knowledge-carousel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .knowledge-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 206, 201, 0.15);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .knowledge-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 206, 201, 0.08) 0%, transparent 70%);
+            transition: all 0.4s ease;
+        }
+
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 206, 201, 0.4);
+            box-shadow: 0 15px 50px rgba(0, 206, 201, 0.1);
+        }
+
+        .knowledge-card:hover::after {
+            top: -30%;
+            right: -30%;
+        }
+
+        .knowledge-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 206, 201, 0.15);
+            border: 1px solid rgba(0, 206, 201, 0.3);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .knowledge-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .knowledge-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .knowledge-card .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .knowledge-card .read-more:hover {
+            gap: 12px;
+        }
+
+        /* ==================== 页脚 ==================== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(108, 92, 231, 0.15);
+            padding: 60px 40px 30px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .nav-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 4px 0;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(108, 92, 231, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ==================== 动画 ==================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== 滚动条美化 ==================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .stats-section { gap: 30px; }
+            .stat-number { font-size: 1.6rem; }
+            .knowledge-carousel { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ==================== 鼠标跟随光效 ==================== */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: left 0.1s ease, top 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 鼠标跟随光效 -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- 粒子背景画布 -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand">
+            <div class="brain-icon">
+                <div class="pulse-ring"></div>
+                <!-- AI 大脑 SVG 图标 -->
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 大脑外轮廓 -->
+                    <path d="M32 4C20 4 8 14 8 28c0 8 4 14 10 18v10a4 4 0 004 4h20a4 4 0 004-4V46c6-4 10-10 10-18C56 14 44 4 32 4z" 
+                          fill="url(#brainGrad)" stroke="url(#brainStroke)" stroke-width="1.5"/>
+                    <!-- 大脑褶皱 - 左 -->
+                    <path d="M16 22c4-2 8-6 12-4" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M14 30c6-1 10-4 14-2" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M18 38c4 1 8 3 12 2" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- 大脑褶皱 - 右 -->
+                    <path d="M48 22c-4-2-8-6-12-4" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M50 30c-6-1-10-4-14-2" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M46 38c-4 1-8 3-12 2" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- 中线 -->
+                    <line x1="32" y1="10" x2="32" y2="52" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <!-- AI 电路节点 -->
+                    <circle cx="22" cy="20" r="2" fill="#00cec9" opacity="0.9">
+                        <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="42" cy="20" r="2" fill="#00cec9" opacity="0.9">
+                        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="32" cy="32" r="2.5" fill="#a29bfe" opacity="0.9">
+                        <animate attributeName="r" values="2.5;3.5;2.5" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="24" cy="40" r="1.8" fill="#fd79a8" opacity="0.8">
+                        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="40" cy="40" r="1.8" fill="#fd79a8" opacity="0.8">
+                        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <!-- 连接线 -->
+                    <line x1="22" y1="20" x2="32" y2="32" stroke="rgba(0,206,201,0.3)" stroke-width="0.8"/>
+                    <line x1="42" y1="20" x2="32" y2="32" stroke="rgba(0,206,201,0.3)" stroke-width="0.8"/>
+                    <line x1="24" y1="40" x2="32" y2="32" stroke="rgba(162,155,254,0.3)" stroke-width="0.8"/>
+                    <line x1="40" y1="40" x2="32" y2="32" stroke="rgba(162,155,254,0.3)" stroke-width="0.8"/>
+                    <!-- 渐变定义 -->
+                    <defs>
+                        <linearGradient id="brainGrad" x1="8" y1="4" x2="56" y2="60">
+                            <stop offset="0%" stop-color="rgba(108,92,231,0.3)"/>
+                            <stop offset="100%" stop-color="rgba(0,206,201,0.2)"/>
+                        </linearGradient>
+                        <linearGradient id="brainStroke" x1="8" y1="4" x2="56" y2="60">
+                            <stop offset="0%" stop-color="#6c5ce7"/>
+                            <stop offset="100%" stop-color="#00cec9"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="nav-title">AI 探索者</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#" class="active">首页</a></li>
+            <li><a href="#features">功能</a></li>
+            <li><a href="#knowledge">知识库</a></li>
+            <li><a href="#">工具</a></li>
+            <li><a href="#">社区</a></li>
+        </ul>
+
+        <button class="nav-btn">🚀 开始探索</button>
+    </nav>
+
+    <!-- 每日AI冷知识滚动条 -->
+    <div class="ticker-wrap">
+        <div class="ticker-label">
+            <span class="emoji">🧊</span> 每日AI冷知识
+        </div>
+        <div class="ticker" id="ticker">
+            <!-- JS 动态填充 -->
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+
+        <!-- Hero 区域 -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="live-dot"></span>
+                    已更新 2,847 条 AI 知识
+                </div>
+                <h1>
+                    探索 <span class="gradient-text">人工智能</span><br>
+                    的无限可能
+                </h1>
+                <p>
+                    从机器学习到深度学习，从自然语言处理到计算机视觉，<br>
+                    我们为你整理最全面、最有趣的 AI 知识库，让每个人都能轻松入门。
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">🎯 开始学习</a>
+                    <a href="#knowledge" class="btn-secondary">📚 浏览知识库</a>
+                </div>
+
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <div class="stat-number" id="stat1">0</div>
+                        <div class="stat-label">知识条目</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="stat2">0</div>
+                        <div class="stat-label">活跃用户</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="stat3">0</div>
+                        <div class="stat-label">合作机构</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="stat4">0</div>
+                        <div class="stat-label">每日更新</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能卡片区 -->
+        <section class="features-section" id="features">
+            <div class="section-header">
+                <h2>✨ 核心功能</h2>
+                <p>为你的 AI 学习之旅提供全方位支持</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI 知识图谱</h3>
+                    <p>可视化的知识图谱，清晰展示 AI 各领域之间的关系，帮助你建立完整的知识体系。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3><a href="7511内容页.html" class="back">每日冷知识</a></h3>
+                    <p>每天一条有趣的 AI 冷知识，让你在轻松愉快中拓展视野，成为朋友圈的 AI 达人。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>论文解读</h3>
+                    <p>精选最新 AI 论文，用通俗易懂的语言解读核心思想，让你轻松跟上学术前沿。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>在线实验</h3>
+                    <p>内置 Jupyter Notebook 环境，无需配置即可运行代码，动手实践是最好的学习方式。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI 对话助手</h3>
+                    <p>遇到不懂的问题？随时向 AI 助手提问，获得个性化的学习建议和详细解答。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>社区交流</h3>
+                    <p>加入 AI 爱好者社区，与志同道合的朋友一起讨论、分享项目、共同进步。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识卡片区 -->
+        <section class="knowledge-section" id="knowledge">
+            <div class="section-header">
+                <h2>📖 精选知识</h2>
+                <p>探索人工智能的核心概念与前沿动态</p>
+            </div>
+            <div class="knowledge-carousel">
+                <div class="knowledge-card">
+                    <span class="knowledge-tag">🔥 热门</span>
+                    <h3>Transformer 架构为何改变了一切？</h3>
+                    <p>自 2017 年提出以来，Transformer 已成为 NLP、CV 等多个领域的基石。了解注意力机制如何取代 RNN 成为主流。</p>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </div>
+                <div class="knowledge-card">
+                    <span class="knowledge-tag">📊 数据科学</span>
+                    <h3>大语言模型的"涌现能力"之谜</h3>
+                    <p>当模型规模超过某个临界值时，会突然展现出训练时未曾明确教授的能力。这种现象背后的原理是什么？</p>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </div>
+                <div class="knowledge-card">
+                    <span class="knowledge-tag">🎨 生成式AI</span>
+                    <h3>扩散模型是如何"画出"图像的？</h3>
+                    <p>从加噪到去噪，扩散模型通过逐步还原的过程生成逼真图像。深入了解 DDPM 和 Stable Diffusion 的工作原理。</p>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="nav-title">🧠 AI 探索者</span>
+                <p>致力于让每个人都能轻松学习和理解人工智能技术，构建开放、共享的 AI 知识社区。</p>
+            </div>
+            <div class="footer-col">
+                <h4>学习</h4>
+                <a href="#">入门教程</a>
+                <a href="#">知识图谱</a>
+                <a href="#">论文解读</a>
+                <a href="#">在线实验</a>
+            </div>
+            <div class="footer-col">
+                <h4>社区</h4>
+                <a href="#">论坛</a>
+                <a href="#">博客</a>
+                <a href="#">活动</a>
+                <a href="#">开源项目</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于</h4>
+                <a href="#">团队介绍</a>
+                <a href="#">联系我们</a>
+                <a href="#">隐私政策</a>
+                <a href="#">使用条款</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 AI 探索者 · 小组合作项目</span>
+            <span>Made with 💜 & AI</span>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== 动态粒子背景 ====================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // 鼠标位置追踪
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            // 更新光效
+            const glow = document.getElementById('cursorGlow');
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        class Particle {
+            constructor() {
+ :dot:

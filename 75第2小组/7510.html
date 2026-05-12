@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探秘编程语言 - 从使用科技到创造科技</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 全局背景图 + 模糊遮罩 */
+        body {
+            background: url("https://img0.baidu.com/it/u=2870932523,1779728139&fm=253&fmt=auto&app=138&f=JPEG?w=1920&h=1080") no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* 代码雨画布 */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* 深色磨砂遮罩 */
+        .bg-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 10, 30, 0.75);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            /* 页面入场动画 */
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 头部标题区 */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #4fc3f7, 0 0 30px #2196f3;
+            margin-bottom: 18px;
+            /* 文字呼吸动画 */
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%,100% { text-shadow: 0 0 15px #4fc3f7; }
+            50% { text-shadow: 0 0 25px #4fc3f7,0 0 40px #2196f3; }
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: #cce8ff;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+        }
+
+        /* 导航菜单按钮 */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-bottom: 80px;
+        }
+
+        .menu a {
+            width: 155px;
+            height: 155px;
+            background: rgba(255,255,255,0.07);
+            border: 2px solid #4fc3f7;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.4s ease;
+        }
+
+        .menu img {
+            width: 75px;
+            height: 75px;
+            margin-bottom: 10px;
+            transition: transform 0.4s;
+        }
+
+        .menu a:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 10px 30px rgba(79, 195, 247, 0.4);
+            background: rgba(79, 195, 247, 0.15);
+            border-color: #81d4fa;
+        }
+
+        .menu a:hover img {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        /* 内容板块 */
+        .section {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(79, 195, 247, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 45px;
+            backdrop-filter: blur(6px);
+            transition: all 0.3s;
+        }
+
+        .section:hover {
+            border-color: #4fc3f7;
+            box-shadow: 0 0 25px rgba(79, 195, 247, 0.2);
+        }
+
+        .section h2 {
+            color: #81d4fa;
+            font-size: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 0 8px #2196f3;
+        }
+
+        .section p, .section li {
+            color: #e3f2fd;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .section code {
+            color: #ffd770;
+            background: rgba(255,215,112,0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+
+        /* 音乐控件样式 */
+        .audio-box {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 99;
+            background: rgba(0,0,0,0.4);
+            padding: 10px;
+            border-radius: 50px;
+            border: 1px solid #4fc3f7;
+        }
+
+        audio {
+            width: 180px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 代码雨画布 -->
+    <canvas id="matrix"></canvas>
+    <!-- 背景遮罩 -->
+    <div class="bg-mask"></div>
+
+    <!-- 背景音乐 -->
+    <div class="audio-box">
+        <audio autoplay loop controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        
+    </div>
+
+    <div class="container">
+        <!-- 首页标题菜单 -->
+        <div class="hero">
+            <h1>探秘编程语言</h1>
+            <p>从「使用科技」到「创造科技」，轻松开启编程之旅</p>
+
+            <div class="menu">
+                <a href="#scratch">
+                    <img src="https://www.gstatic.com/images/icons/material/apps/scratch_logo.svg" alt="Scratch">
+                    <span>Scratch创意工坊</span>
+                </a>
+                <a href="#python">
+                    <img src="https://www.python.org/static/community_logos/python-logo-master-v3-TM.png" alt="Python">
+                    <span>Python初体验</span>
+                </a>
+                <a href="#html">
+                    <img src="https://cdn-icons-png.flaticon.com/512/732/732214.png" alt="HTML">
+                    <span>HTML网页魔法</span>
+                </a>
+                <a href="#star">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3576/3576313.png" alt="名人堂">
+                    <span>编程语言名人堂</span>
+                </a>
+                <a href="#first">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1005/1005141.png" alt="第一个程序">
+                    <span>我的第一个程序</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 1. Scratch创意工坊 -->
+        <div id="scratch" class="section">
+            <h2>Scratch创意工坊</h2>
+            <p>Scratch是面向青少年的图形化编程工具，不用敲代码，拖拽积木就能制作小游戏和动画。</p>
+            <p><strong>经典小游戏推荐：</strong></p>
+            <ul>
+                <li>打地鼠：随机出现地鼠，鼠标点击计分</li>
+                <li>贪吃蛇：方向键控制蛇移动，吃食物变长</li>
+            </ul>
+            <p><strong>积木简易搭建教程：</strong></p>
+            <ul>
+                <li>1. 拖入「当绿旗被点击」作为程序开头</li>
+                <li>2. 添加移动、转向、重复执行积木</li>
+                <li>3. 使用判断积木设置碰撞、得分规则</li>
+                <li>4. 调试运行，一个完整小游戏就做好了</li>
+            </ul>
+        </div>
+
+        <!-- 2. Python初体验 -->
+        <div id="python" class="section">
+            <h2>Python初体验</h2>
+            <p>Python语法简单易懂，入门门槛极低，是最适合学生学习的第一门编程语言。</p>
+            <p><strong>趣味案例：一行代码生成爱心图案</strong></p>
+            <p><code>print('\n'.join([''.join([('Love'[(x-y)%4]if((x*0.05)**2+(y*0.1)**2-1)**3-(x*0.05)**2*(y*0.1)**3<=0 else' ')for x in range(-30,30)])for y in range(15,-15,-1)]))</code></p>
+            <p><strong>图片滤镜趣味玩法</strong></p>
+            <p>利用Python图像处理库，只需几行代码，就能给照片添加黑白、复古、冷色调等滤镜效果，好玩又实用。</p>
+        </div>
+
+        <!-- 3. HTML与网页魔法 -->
+        <div id="html" class="section">
+            <h2>HTML与网页魔法</h2>
+            <p>我们浏览的每一个网页，都是用HTML标签一点点“画”出来的，它是网页的骨架。</p>
+            <p><strong>HTML趣味用法：</strong></p>
+            <ul>
+                <li>修改文字颜色：<code>&lt;font color="#4fc3f7"&gt;彩色文字&lt;/font&gt;</code></li>
+                <li>插入任意图片：<code>&lt;img src="图片链接"&gt;</code></li>
+                <li>设置大小标题、分段、换行、超链接</li>
+            </ul>
+            <p>学会简单HTML，你也可以自己制作属于自己的个人小网站！</p>
+        </div>
+
+        <!-- 4. 编程语言名人堂 -->
+        <div id="star" class="section">
+            <h2>编程语言名人堂</h2>
+            <p><strong>Python之父 — 吉多·范罗苏姆</strong></p>
+            <p>他设计Python的初衷是希望代码简洁、易读、优雅，让编程像写自然语言一样简单。性格低调幽默，十分爱护Python社区初学者。</p>
+            <br>
+            <p><strong>C语言之父 — 丹尼斯·里奇</strong></p>
+            <p>开创了经典的C语言，同时参与开发Unix系统。C语言是现代绝大多数编程语言的基础，操作系统、单片机、嵌入式开发都离不开它，被称为现代计算机语言的奠基人。</p>
+        </div>
+
+        <!-- 5. 我的第一个程序 -->
+        <div id="first" class="section">
+            <h2>我的第一个程序</h2>
+            <p>我接触编程写的第一行程序：<code>print("Hello, 探秘编程语言！")</code></p>
+            <p><strong>遇到的Bug：</strong></p>
+            <p>忘记加英文引号、括号打错成中文符号，程序一直报错运行不了。</p>
+            <p><strong>解决过程：</strong></p>
+            <p>仔细对照语法规范，把所有符号改成英文半角，逐行检查拼写，最终成功运行。</p>
+            <p><strong>感悟分享：</strong></p>
+            <p>编程不怕零基础，不怕写错代码，Bug是学习的必经之路。勇敢尝试、多练多改，每个人都能从使用者变成科技创造者！</p>
+        </div>
+    </div>
+
+    <!-- 淡蓝色科技代码雨 -->
+    <script>
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const fontSize = 14;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = [];
+
+        for(let i = 0; i < columns; i++){
+            drops[i] = Math.random() * canvas.height;
+        }
+
+        function draw(){
+            ctx.fillStyle = "rgba(5,10,30,0.06)";
+            ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = "#4fc3f7";
+            ctx.font = fontSize + "px monospace";
+
+            for(let i = 0; i < drops.length; i++){
+                let text = chars[Math.floor(Math.random()*chars.length)];
+                ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+                if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 40);
+
+        // 窗口自适应
+        window.onresize = function(){
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+    </script>
+</body>
+</html>

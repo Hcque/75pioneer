@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匠心 · 传承 | 中国传统文化艺术</title>
+    <style>
+        /* --- 核心变量定义 --- */
+        :root {
+            --primary-color: #8E2E26; /* 故宫红 - 沉稳不刺眼 */
+            --accent-color: #C5A065; /* 香槟金 - 点缀用 */
+            --text-dark: #2C2C2C;    /* 墨色 - 正文 */
+            --text-light: #666666;   /* 浅灰 - 辅助文字 */
+            --bg-body: #F9F8F4;      /* 极淡米色 - 护眼背景 */
+            --bg-card: #FFFFFF;      /* 纯白 - 卡片背景 */
+            --font-serif: "Songti SC", "SimSun", "STSong", serif; /* 衬线体 */
+            --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif; /* 无衬线体 */
+        }
+
+        /* --- 基础重置 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- 头部设计 --- */
+        .header {
+            height: 60vh; /* 视口高度的一半 */
+            min-height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://img1.baidu.com/it/u=2571725089,2529908152&fm=253&fmt=auto&app=138&f=PNG?w=1920&h=400') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            color: #fff;
+            letter-spacing: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+        
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* --- 导航栏 --- */
+        .nav {
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav ul {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        .nav li { margin: 0; }
+        .nav a {
+            display: block;
+            padding: 20px 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        /* 导航悬停效果 */
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        .nav a:hover { color: var(--primary-color); }
+        .nav a:hover::after { width: 20px; }
+
+        /* --- 主体容器 --- */
+        .container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        /* --- 通用卡片样式 (极简风) --- */
+        .card {
+            background: var(--bg-card);
+            padding: 50px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+        }
+        
+        /* 装饰性边角 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .card h2 {
+            font-family: var(--font-serif);
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+        }
+        .card h2 span {
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+
+        /* --- 剪纸特有样式 --- */
+        .paper-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .paper-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        /* 模拟剪纸展示框 */
+        .paper-visual {
+            height: 300px;
+            background-color: #fff5f5;
+            border: 1px solid #ffe0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 50%; /* 圆形构图 */
+        }
+        /* 内部装饰圈 */
+        .paper-visual::after {
+            content: '';
+            position: absolute;
+            width: 80%; height: 80%;
+            border: 1px dashed var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        .paper-icon {
+            font-size: 100px;
+            filter: drop-shadow(0 10px 15px rgba(142, 46, 38, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- 教程步骤条 --- */
+        .tutorial-section {
+            background-color: #fafafa;
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 40px;
+            border: 1px solid #eee;
+        }
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            position: relative;
+        }
+        /* 连接线 */
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0; right: 0;
+            height: 1px;
+            background: #ddd;
+            z-index: 0;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: var(--font-serif);
+            transition: all 0.3s;
+        }
+        .step:hover .step-num {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .step h4 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        .step p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- 其他板块通用样式 --- */
+        .content-block p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* --- 底部 --- */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            background: #222;
+            color: #888;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-top: 60px;
+        }
+
+        /* --- 响应式 --- */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; letter-spacing: 5px; }
+            .paper-layout { grid-template-columns: 1fr; text-align: center; }
+            .steps { flex-direction: column; gap: 30px; }
+            .steps::before { display: none; }
+            .card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 头部 -->
+    <div class="header">
+        <h1>匠心 · 传承</h1>
+        <p>探索中华文明的指尖美学</p>
+    </div>
+
+    <!-- 导航 -->
+    <div class="nav">
+        <ul>
+            <li><a href="#paper">剪纸艺术</a></li>
+            <li><a href="#shadow">皮影戏</a></li>
+            <li><a href="#solar">二十四节气</a></li>
+            <li><a href="#opera">传统戏曲</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+<a href="7524.html">
+        <!-- 剪纸艺术板块 -->
+        <div id="paper" class="card">
+            <h2><span>✂️</span> 剪纸艺术</h2>
+            <div class="paper-layout">
+                <div class="paper-text">
+                    <p>剪纸是中国最普及的民间传统装饰艺术之一。它不仅仅是一种视觉艺术，更承载着深厚的民俗文化内涵。</p>
+                    <p>从北方的粗犷豪放到南方的细腻婉约，剪纸以其独特的镂空语言，在方寸之间展现万千世界。红色的纸张象征着喜庆与吉祥，是节日庆典中不可或缺的点缀。</p>
+                </div>
+                <div class="paper-visual">
+                    <div class="paper-icon">🧧</div>
+                </div>
+            </div>
+
+            <!-- 简易教程 -->
+            <div class="tutorial-section">
+                <h3 style="text-align: center; color: var(--text-dark); margin-bottom: 10px; font-family: var(--font-serif);">团花剪纸 · 简易教程</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">壹</div>
+                        <h4>折叠</h4>
+                        <p>将正方形红纸对角折叠三次，形成紧凑的三角形。</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">贰</div>
+                        <h4>描绘</h4>
+                        <p>在折好的纸上画出纹样，注意保留连接点。</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">叁</div>
+                        <h4>剪裁</h4>
+                        <p>先剪细小部分，再剪轮廓，刀法要流畅。</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">肆</div>
+                        <h4>展开</h4>
+                        <p>小心揭开层层纸张，压平即成精美团花。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+<a href="7513皮影.html">
+        <!-- 皮影戏板块 -->
+        <div id="shadow" class="card">
+            <h2><span>🎭</span> 光影传奇 · 皮影戏</h2>
+            <div class="content-block">
+                <p>皮影戏，又称“影子戏”或“灯影戏”，是一种以兽皮或纸板做成的人物剪影来表演故事的民间戏剧。它是世界上最早由人配音的活动影画艺术，被认为是现代电影的鼻祖。</p>
+                <br>
+                <p>隔着亮布，光影交错间，千古风流人物轮番登场。艺人们灵巧的手指操纵着色彩斑斓的影人，配以高亢激昂的唱腔，演绎出一幕幕悲欢离合。</p>
+            </div>
+        </div>
+       
+<a href="7537.html">
+        <!-- 二十四节气板块 -->
+        <div id="solar" class="card">
+            <h2><span>🌾</span> 时间智慧 · 二十四节气</h2>
+            <div class="content-block">
+                <p>二十四节气是中华民族悠久历史文化的重要组成部分，凝聚着中华文明的历史文化精华。它准确地反映了自然节律变化，确立了“十二月建”的特定节令。</p>
+                <br>
+                <p>从“春雨惊春清谷天”到“冬雪雪冬小大寒”，这不仅是农耕生产的指南，更是古人顺应天时、道法自然的哲学体现。</p>
+            </div>
+        </div>
+
+<a href="7509.html">
+        <!-- 传统戏曲板块 -->
+        <div id="opera" class="card">
+            <h2><span>🎤</span> 梨园芳华 · 传统戏曲</h2>
+            <div class="content-block">
+                <p>中国戏曲主要是由民间歌舞、说唱和滑稽戏三种不同艺术形式综合而成。经过汉、唐到宋、金才形成比较完整的戏曲艺术。</p>
+                <br>
+                <p>生旦净末丑，手眼身法步。戏曲艺术集文学、音乐、舞蹈、美术、武术、杂技以及表演艺术于一体，以其独特的程式化表演，在世界戏剧舞台上独树一帜。</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 中国传统文化艺术展示 | 传承经典 · 弘扬国粹
+    </div>
+
+</body>
+</html>

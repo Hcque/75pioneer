@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人工智能的奇妙世界 - 主页</title>
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --primary: #00f3ff;
+            --secondary: #7b2cbf;
+            --glass: rgba(20, 25, 40, 0.65);
+            --text-main: #e6f1ff;
+            --text-sub: #a8b2d1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 动态粒子背景画布 */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .nav-brand h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        /* 每日冷知识滚动条 */
+        .ticker-wrapper {
+            position: fixed;
+            top: 74px;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.08), rgba(123, 44, 191, 0.08));
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .ticker-label {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+            z-index: 2;
+        }
+
+        .ticker-content {
+            white-space: nowrap;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            animation: scroll-ticker 18s linear infinite;
+        }
+
+        @keyframes scroll-ticker {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* 主体内容区 */
+        main {
+            padding-top: 140px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 60px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 内容卡片网格 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0.7;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 243, 255, 0.15);
+            border-color: rgba(0, 243, 255, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+        }
+
+        .card .arrow {
+            margin-top: auto;
+            color: var(--secondary);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.2s;
+        }
+
+        .card:hover .arrow {
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h2 { font-size: 2rem; }
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="AI大脑图标">
+            <h1>AI奇妙世界</h1>
+        </div>
+        <ul class="nav-menu" id="navLinks">
+            <li><a href="7504-AI校园.html">AI在校园</a></li>
+            <li><a href="7505-AI艺术家.html">AI艺术家</a></li>
+            <li><a href="7530-AI与游戏.html">AI与游戏</a></li>
+            <li><a href="7529-AI伦理法庭.html">AI伦理法庭</a></li>
+            <li><a href="7504-AI家庭助手.html">未来AI助手</a></li>
+        </ul>
+    </nav>
+
+    <div class="ticker-wrapper">
+        <div class="ticker-label">💡 每日AI冷知识</div>
+        <div class="ticker-content" id="tickerText">加载中...</div>
+    </div>
+
+    <main>
+        <section class="hero">
+            <h2>探索人工智能的奇妙世界</h2>
+            <p>从课堂到画布，从虚拟世界到伦理思辨，一同揭开智能科技的神秘面纱。</p>
+        </section>
+
+        <section class="grid-container" id="cardGrid">
+            <a href="7504-AI校园.html" class="card" data-target="campus">
+                <h3>🏫 AI在校园</h3>
+                <p>智能批改、人脸识别考勤、个性化学习推荐系统如何悄然改变我们的学习方式与效率？</p>
+                <span class="arrow">进入探索 →</span>
+            </a>
+            <a href="7505-AI艺术家.html" class="card" data-target="artist">
+                <h3>🎨 AI艺术家</h3>
+                <p>欣赏AI生成的绘画、音乐与诗歌，学习如何使用可灵、Midjourney等工具开启创作之旅。</p>
+                <span class="arrow">进入探索 →</span>
+            </a>
+            <a href="7530-AI与游戏.html" class="card" data-target="game">
+                <h3>🎮 AI与游戏</h3>
+                <p>解析《我的世界》等游戏中AI对手的行为逻辑，了解如何用AI智能设计动态关卡。</p>
+                <span class="arrow">进入探索 →</span>
+            </a>
+            <a href="7529-AI伦理法庭.html" class="card" data-target="ethics">
+                <h3>⚖️ AI伦理法庭</h3>
+                <p>探讨AI换脸风险、算法偏见与隐私泄露，参与模拟辩论，思考技术边界。</p>
+                <span class="arrow">进入探索 →</span>
+            </a>
+            <a href="7504-AI家庭助手.html" class="card" data-target="future">
+                <h3>🤖 未来AI助手</h3>
+                <p>畅想20年后家庭机器人形态，设计你的专属AI助手概念图与功能说明书。</p>
+                <span class="arrow">进入探索 →</span>
+            </a>
+        </section>
+    </main>
+
+    <script>
+        // 禁用 localStorage 及内联事件，全部通过 addEventListener 绑定
+
+        // 1. 动态粒子背景逻辑
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = 80;
+        const connectionDistance = 150;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 1.2;
+                this.vy = (Math.random() - 0.5) * 1.2;
+                this.size = Math.random() * 2.5 + 1;
+                this.color = `rgba(0, 243, 255, ${Math.random() * 0.6 + 0.2})`;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x <= 0 || this.x >= canvas.width) this.vx *= -1;
+                if (this.y <= 0 || this.y >= canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(123, 44, 191, ${1 - dist / connectionDistance})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 2. 每日AI冷知识滚动条逻辑
+        const facts = [
+            "世界上第一款AI程序“Logic Theorist”诞生于1951年，能自动证明数学定理。",
+            "AlphaGo下棋时使用的深度神经网络，其参数数量远超人类大脑突触的复杂度。",
+            "目前AI生成的音乐已被好莱坞用于电影配乐，并在盲听测试中难以区分。",
+            "AI大模型通过“注意力机制”模拟人类阅读时的聚焦能力，大幅提升理解准确率。",
+            "20年后，家庭AI机器人或将具备情感计算能力，成为陪伴型智能管家。"
+        ];
+        const tickerEl = document.getElementById('tickerText');
+        let factIndex = 0;
+
+        function updateTicker() {
+            factIndex = (factIndex + 1) % facts.length;
+            tickerEl.style.opacity = '0';
+            setTimeout(() => {
+                tickerEl.textContent = facts[factIndex];
+                tickerEl.style.transition = 'opacity 0.5s ease';
+                tickerEl.style.opacity = '1';
+            }, 400);
+        }
+        
+        tickerEl.textContent = facts[0];
+        setInterval(updateTicker, 4500);
+
+        // 3. 导航与卡片交互事件绑定
+        const navLinks = document.querySelectorAll('#navLinks a');
+        const cards = document.querySelectorAll('.card');
+
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', (e) => {
+                e.target.style.background = 'rgba(0, 243, 255, 0.1)';
+            });
+            link.addEventListener('mouseleave', (e) => {
+                e.target.style.background = 'transparent';
+            });
+        });
+
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetUrl = card.getAttribute('href');
+                // 添加点击反馈动效
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                    window.location.href = targetUrl;
+                }, 150);
+            });
+
+            // 键盘无障碍支持
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

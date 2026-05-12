@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 响应式适配手机/平板 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI在校园 - 中国剪纸艺术</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面整体样式 */
+        body {
+            background-color: #fdf6e3;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* 容器：居中显示 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 头部：标题 + 返回按钮 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e63946;
+            padding-bottom: 15px;
+        }
+
+        .title {
+            color: #c0392b;
+            font-size: 26px;
+        }
+
+        /* 返回主页按钮样式 */
+        .back-btn {
+            display: inline-block;
+            padding: 8px 18px;
+            background-color: #e63946;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        /* 章节标题 */
+        .section-title {
+            color: #c0392b;
+            font-size: 22px;
+            margin: 25px 0 15px;
+            border-left: 5px solid #e63946;
+            padding-left: 10px;
+        }
+
+        /* 简介段落 */
+        .intro {
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* 地域剪纸风格 - 卡片布局 */
+        .style-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #fef9f3;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #f2d7c8;
+        }
+
+        .card h3 {
+            color: #d35400;
+            margin-bottom: 8px;
+        }
+
+        /* 剪纸教程区域 */
+        .tutorial {
+            text-align: center;
+        }
+
+        .step {
+            margin: 20px 0;
+        }
+
+        .step img {
+            max-width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .step p {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部：标题 + 返回主页按钮 -->
+        <div class="header">
+            <h1 class="title">AI在校园 · 非遗剪纸艺术</h1>
+            <!-- 返回主页超链接，修改href为你的主页地址即可 -->
+            <a href="7519.html" class="back-btn">返回主页</a>
+        </div>
+
+        <!-- 剪纸艺术简介 -->
+        <p class="intro">
+            剪纸是中国国家级非物质文化遗产，AI技术走进校园，让传统剪纸与现代科技碰撞出新火花。
+            不同地域的剪纸承载着独特的民俗文化，风格迥异、各具韵味，是中华传统文化的瑰宝。
+        </p>
+
+        <!-- 一、不同地域剪纸风格 -->
+        <h2 class="section-title">一、中国地域剪纸风格</h2>
+        <div class="style-cards">
+            <!-- 陕北剪纸 -->
+            <div class="card">
+                <h3>陕北剪纸</h3>
+                <p>粗犷豪放、造型简练，以花鸟、生肖、民俗故事为主题，充满黄土高原的质朴气息，是北方剪纸的代表。</p>
+            </div>
+            <!-- 蔚县剪纸 -->
+            <div class="card">
+                <h3>蔚县剪纸</h3>
+                <p>全国唯一以**彩色点染**为主的剪纸，擅长戏曲人物、花鸟鱼虫，色彩艳丽、工艺精细，源于河北蔚县。</p>
+            </div>
+            <!-- 广东剪纸 -->
+            <div class="card">
+                <h3>广东剪纸</h3>
+                <p>南方剪纸代表，精致纤巧、线条流畅，多表现吉祥图案、岭南风光，配色淡雅，极具婉约美感。</p>
+            </div>
+            <!-- 满族剪纸 -->
+            <div class="card">
+                <h3>满族剪纸</h3>
+                <p>依附满族民俗，题材多为萨满文化、动物图腾，造型古朴，不用描图直接剪，独具民族特色。</p>
+            </div>
+        </div>
+
+        <!-- 二、剪纸步骤教程（GIF动图） -->
+        <h2 class="section-title">二、简易剪纸教程（GIF动图）</h2>
+        <div class="tutorial">
+            <div class="step">
+                <!-- 替换src为你的GIF图片地址 -->
+                <img src="https://img.zcool.cn/community/018d0c5f0c8d64a80121661d4c66f6.gif" alt="剪纸步骤1：折纸">
+                <p>步骤1：正方形纸对角折叠，压实折痕</p>
+            </div>
+            <div class="step">
+                <img src="https://img.zcool.cn/community/012d0c5f0c8d64a80121661d5d66f7.gif" alt="剪纸步骤2：画纹样">
+                <p>步骤2：在折纸上绘制简单剪纸纹样</p>
+            </div>
+            <div class="step">
+                <img src="https://img.zcool.cn/community/013d0c5f0c8d64a80121661d6e66f8.gif" alt="剪纸步骤3：剪轮廓">
+                <p>步骤3：用剪刀沿轮廓裁剪</p>
+            </div>
+            <div class="step">
+                <img src="https://img.zcool.cn/community/014d0c5f0c8d64a80121661d7f66f9.gif" alt="剪纸步骤4：剪细节">
+                <p>步骤4：修剪内部细节花纹</p>
+            </div>
+            <div class="step">
+                <img src="https://img.zcool.cn/community/015d0c5f0c8d65a80121661d8066fa.gif" alt="剪纸步骤5：展开成品">
+                <p>步骤5：轻轻展开，完成剪纸作品</p>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            AI在校园 · 非遗文化传承项目 © 校园专属网页
+        </div>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皮影戏探秘 | AI在校园</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: #4e6ef2;
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        /* 返回主页按钮 */
+        .back-home {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #fff;
+            color: #4e6ef2;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background-color: #f0f4ff;
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* 模块样式 */
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #4e6ef2;
+            margin-bottom: 16px;
+            border-left: 6px solid #4e6ef2;
+            padding-left: 10px;
+        }
+
+        .section p {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        /* 列表样式 */
+        ul {
+            padding-left: 22px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 视频区域 */
+        .video-box {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #eee;
+            margin-top: 10px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <div class="header">
+        <h1>AI在校园 · 皮影戏探秘</h1>
+        <!-- 返回主页超链接 -->
+        <a href="index.html" class="back-home">← 返回主页</a>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="container">
+
+        <!-- 皮影介绍 -->
+        <div class="section">
+            <h2>什么是皮影戏？</h2>
+            <p>皮影戏是中国古老的民间艺术，距今已有2000多年历史，2011年入选人类非物质文化遗产。</p>
+            <p>它通过灯光照射兽皮或纸板制作的人物剪影，配合音乐、配音表演故事，被称为“光影里的戏剧”。</p>
+        </div>
+
+        <!-- 制作材料 -->
+        <div class="section">
+            <h2>一、皮影的制作材料</h2>
+            <p><strong>传统材料：</strong></p>
+            <ul>
+                <li>驴皮（最常用，透光好、质地坚韧）</li>
+                <li>牛皮、羊皮</li>
+                <li>矿物颜料、天然染料</li>
+            </ul>
+            <p><strong>学生简易手工材料：</strong></p>
+            <ul>
+                <li>硬卡纸、透明塑料片</li>
+                <li>冰棒棍、吸管（做手柄）</li>
+                <li>水彩笔、剪刀、胶水</li>
+            </ul>
+        </div>
+
+        <!-- 经典剧目 -->
+        <div class="section">
+            <h2>二、著名皮影戏剧目</h2>
+            <ul>
+                <li>《孙悟空三打白骨精》——最经典、最受学生欢迎</li>
+                <li>《大闹天宫》——角色丰富、场面热闹</li>
+                <li>《牛郎织女》——唯美民间爱情故事</li>
+                <li>《武松打虎》——动作生动、节奏紧凑</li>
+                <li>《白蛇传·游湖借伞》——南方皮影代表剧目</li>
+            </ul>
+        </div>
+
+        <!-- 学生自制视频 -->
+        <div class="section">
+            <h2>三、学生配音皮影戏小视频</h2>
+            <p>同学们可以自己制作皮影、编写台词、配音表演，录制属于自己的皮影戏小视频！</p>
+            
+            <div class="video-box">
+                <!-- 学生视频：你可以把 src 替换成自己的视频文件（如：student-shadow-show.mp4） -->
+                <video controls poster="poster.jpg">
+                    <source src="学生皮影戏视频.mp4" type="video/mp4">
+                    你的浏览器不支持视频播放，请更新浏览器。
+                </video>
+            </div>
+            <p style="margin-top:10px; font-size:14px; color:#666;">
+                视频：学生自制皮影戏《三打白骨精》配音片段
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        AI在校园 · 传统文化与现代科技融合实践
+    </div>
+
+</body>
+</html>

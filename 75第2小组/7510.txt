@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 探索者 - 人工智能社区</title>
+    <style>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>社区交流</h3>
+                    <p>加入 AI 爱好者社区，与志同道合的朋友一起讨论、分享项目、共同进步。</p>
+               

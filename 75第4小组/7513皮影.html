@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皮影戏探秘 - 中国非物质文化遗产</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面背景与整体风格 */
+        body {
+            background-color: #fdf6ec;
+            color: #3d2b1f;
+            line-height: 1.7;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://pic.baike.soso.com/ugc/baikepic2/25802/cut-20220114160636-5968691115.jpg/0");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        header p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 导航栏 */
+        nav {
+            background-color: #8b4513;
+            text-align: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 板块标题 */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #8b4513;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 80px;
+            height: 3px;
+            background: #cd853f;
+            display: block;
+            margin: 10px auto;
+        }
+
+        /* 卡片布局 */
+        .card-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            width: 320px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #8b4513;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        /* 视频区域 */
+        .video-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .video-box h3 {
+            color: #8b4513;
+            margin-bottom: 20px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* 底部 */
+        footer {
+            background-color: #3d2b1f;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 头部 -->
+<header>
+    <h1>皮影戏探秘</h1>
+    <p>光影之间的千年艺术 | 中国非物质文化遗产</p>
+</header>
+
+<!-- 导航 -->
+<nav> 
+<li><a href="7513主页2.0.html">返回首页</a></li>
+    <a href="#material">制作材料</a>
+    <a href="#drama">经典剧目</a>
+    <a href="#intro">文化介绍</a>
+</nav>
+
+<!-- 内容区 -->
+<div class="container">
+
+    <!-- 一、皮影制作材料 -->
+    <h2 class="section-title" id="material">皮影的制作材料</h2>
+    <div class="card-box">
+        <div class="card">
+            <h3>🐂 兽皮材料</h3>
+            <p>传统皮影最常用**牛皮、驴皮、羊皮**，其中驴皮皮影质地最好，透光均匀、坚韧耐用，被称为“驴皮影”。</p>
+        </div>
+        <div class="card">
+            <h3>✂️ 制作工具</h3>
+            <p>雕刻刀、凿子、剪刀、颜料、清漆、丝线等。一张皮影需要经过**制皮、描样、雕刻、上色、熨平、装订**多道工序。</p>
+        </div>
+        <div class="card">
+            <h3>🎨 上色工艺</h3>
+            <p>使用红、黄、青、绿、黑五种透明矿物颜料，色彩古朴典雅，在灯光照射下通透亮丽。</p>
+        </div>
+    </div>
+
+    <!-- 二、经典剧目 -->
+    <h2 class="section-title" id="drama">著名剧目片段</h2>
+    <div class="card-box">
+        <div class="card">
+            <h3>🏮 《大闹天宫》</h3>
+            <p>皮影戏最经典的神话剧目，孙悟空形象生动，打斗场面精彩，是老少皆宜的传统片段。</p>
+        </div>
+        <div class="card">
+            <h3>👸 《嫦娥奔月》</h3>
+            <p>唯美神话故事，皮影人物飘逸柔美，光影效果极具诗意，展现传统美学。</p>
+        </div>
+        <div class="card">
+            <h3>⚔️ 《三国演义》</h3>
+            <p>经典历史片段，如三英战吕布、草船借箭，用皮影演绎英雄故事，气势十足。</p>
+        </div>
+        <div class="card">
+            <h3>🐎 《杨家将》</h3>
+            <p>爱国主题经典剧目，穆桂英挂帅等片段深受喜爱，是皮影戏代表剧目之一。</p>
+        </div>
+        <div class="card">
+            <h3>🐲 《哪吒闹海》</h3>
+            <p>充满童趣的神话故事，动作丰富、色彩鲜明，非常适合学生观看与演绎。</p>
+        </div>
+    </div>
+
+
+    <!-- 三、文化介绍 -->
+    <h2 class="section-title" id="intro">皮影戏文化介绍</h2>
+    <div style="background:white; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <p style="font-size:17px; margin-bottom:15px;">
+            皮影戏，又称“影子戏”“灯影戏”，是一种**用灯光照射兽皮剪影来表演故事**的民间戏剧，距今已有2000多年历史，是世界上最早的电影艺术雏形。
+        </p>
+        <p style="font-size:17px; margin-bottom:15px;">
+            2011年，中国皮影戏入选**人类非物质文化遗产代表作名录**，成为中国文化的瑰宝。
+        </p>
+        <p style="font-size:17px;">
+            一口道尽千古事，双手对舞百万兵。皮影戏集绘画、雕刻、音乐、演唱、表演于一体，是民间艺术中最鲜活的文化符号。
+        </p>
+    </div>
+
+</div>
+
+<!-- 底部 -->
+<footer>
+    <p>皮影戏探秘 | 中国非物质文化遗产传承</p>
+    <p style="margin-top:10px; font-size:14px;">学生传统文化实践作品</p>
+</footer>
+
+</body>
+</html>

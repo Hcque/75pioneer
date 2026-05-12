@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>守护海洋 | 拒绝塑料污染 保护海洋生物</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 页面背景与基础样式 */
+        body {
+            background-color: #f0f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: rgba(11, 61, 94, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4ade80;
+        }
+
+        /* 顶部横幅 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1002/1920/1080');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+            transform: translateY(-3px);
+        }
+
+        /* 内容区块通用样式 */
+        .section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #0f4c81;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 80px;
+            height: 4px;
+            background: #4ade80;
+            display: block;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* 危机现状 */
+        .crisis-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .crisis-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 18px;
+        }
+
+        .crisis-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .crisis-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 生物危害卡片 */
+        .animal-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: #0f4c81;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        /* 行动倡议 */
+        .action {
+            background: linear-gradient(to right, #0ea5e9, #0369a1);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 0;
+        }
+
+        .action h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .action p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        .action-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .action-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 17px;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #0b3d5e;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .nav-links a {
+                margin-left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🌊 海洋守护</div>
+            <div class="nav-links">
+                <a href="7538.html">返回主页</a>
+                <a href="#crisis">海洋危机</a>
+                <a href="#animal">生物危害</a>
+                <a href="#action">行动倡议</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部横幅 -->
+    <section class="hero" id="home">
+        <h1>拒绝塑料污染 守护蓝色海洋</h1>
+        <p>每年有超过800万吨塑料流入海洋，鲸鱼、海龟等海洋生物正面临致命威胁，保护海洋就是保护我们的未来</p>
+        <a href="#action" class="btn">立即行动</a>
+    </section>
+
+    <!-- 海洋危机 -->
+    <section class="section" id="crisis">
+        <h2 class="section-title">海洋塑料污染现状</h2>
+        <div class="crisis-box">
+            <div class="crisis-text">
+                <p>塑料污染已成为全球海洋最严重的生态危机之一。塑料袋、塑料瓶、微塑料等垃圾正在以惊人的速度污染海域，破坏海洋生态系统。</p>
+                <br>
+                <p>大量塑料制品需要数百年才能降解，它们漂浮在海面、沉入海底，被海浪分解成微塑料，最终进入食物链，危害所有海洋生物，甚至人类自身。</p>
+                <br>
+                <p>最令人痛心的是，无数鲸鱼、海龟因误食塑料或被塑料缠绕而痛苦死亡，蓝色家园正在被白色垃圾吞噬。</p>
+            </div>
+            <div class="crisis-img">
+                <img src="https://picsum.photos/id/1045/800/500" alt="海洋塑料污染">
+            </div>
+        </div>
+    </section>
+
+    <!-- 生物危害 -->
+    <section class="section" id="animal">
+        <h2 class="section-title">塑料对海洋生物的致命伤害</h2>
+        <div class="animal-cards">
+            <!-- 鲸鱼卡片 -->
+            <div class="card">
+                <img src="https://picsum.photos/id/1024/800/500" alt="受伤的鲸鱼">
+                <div class="card-content">
+                    <h3>🐳 鲸鱼的生存危机</h3>
+                    <p>鲸鱼常常将塑料袋、渔网误认为食物，误食后会造成消化道堵塞、饥饿死亡。科研人员曾在死亡鲸鱼体内发现数十公斤塑料垃圾，这是对海洋生态最沉痛的警示。</p>
+                </div>
+            </div>
+
+            <!-- 海龟卡片 -->
+            <div class="card">
+                <img src="https://picsum.photos/id/1036/800/500" alt="被塑料伤害的海龟">
+                <div class="card-content">
+                    <h3>🐢 海龟的致命陷阱</h3>
+                    <p>海龟会把漂浮在海中的塑料袋当成水母误食，导致无法进食、窒息死亡；同时，废弃渔网和塑料环会缠住海龟身体，造成终身残疾或缓慢死亡。</p>
+                </div>
+            </div>
+
+            <!-- 倡议卡片 -->
+            <div class="card">
+                <img src="https://picsum.photos/id/1029/800/500" alt="清洁海洋">
+                <div class="card-content">
+                    <h3>🌍 我们必须行动</h3>
+                    <p>塑料袋是海洋生物最主要的杀手之一，每减少使用一个塑料袋，就能为海洋生物减少一份危险。保护海洋，从拒绝一次性塑料开始。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行动倡议 -->
+    <section class="action" id="action">
+        <h2>减少使用塑料袋 守护海洋生命</h2>
+        <p>一个塑料袋的使用时间不到25分钟，却需要400年以上才能完全降解，你的小小改变，就能拯救无数海洋生命</p>
+        <div class="action-list">
+            <div class="action-item">✅ 随身携带环保布袋</div>
+            <div class="action-item">✅ 拒绝一次性塑料袋</div>
+            <div class="action-item">✅ 做好垃圾分类回收</div>
+            <div class="action-item">✅ 不随意丢弃塑料垃圾</div>
+            <div class="action-item">✅ 宣传海洋保护知识</div>
+            <div class="action-item">✅ 参与海洋清洁公益活动</div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>守护蓝色海洋 · 拒绝塑料污染 | 让鲸鱼自由遨游 让海龟安全回家</p>
+        <br>
+        <p>© 2025 海洋生态保护计划 公益宣传</p>
+    </footer>
+
+</body>
+</html>

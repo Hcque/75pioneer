@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国航天探索 | 未来城市与AI智能</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 页面背景 - 深空科技风 */
+        body {
+            background: linear-gradient(rgba(10, 15, 30, 0.9), rgba(20, 30, 50, 0.9)), url('https://picsum.photos/id/1036/1920/1080');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        /* 导航栏 */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 1.2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 119, 255, 0.2);
+        }
+
+        /* 返回主页按钮 */
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 18px;
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(90deg, #0077ff, #00aaff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #00aaff;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(90deg, #0077ff, #60a5fa);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 标题板块 */
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        /* 卡片布局 */
+        .card {
+            background: rgba(23, 31, 53, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 119, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #0077ff;
+            box-shadow: 0 0 20px rgba(0, 119, 255, 0.15);
+        }
+
+        .card h2 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            margin: 0.9rem 0;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+        }
+
+        /* 图片样式 */
+        .space-img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.85);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- 返回主页超链接按钮 -->
+    <a href="7515主页.html" class="back-btn">← 返回主页</a>
+    <h1>🚀 中国航天探索 · 未来星际城市</h1>
+</header>
+
+<div class="container">
+    <div class="page-title">
+        从空间站到火星，再到未来月球基地<br>
+        中国航天 + AI智能，开启人类星际时代
+    </div>
+
+    <!-- 中国空间站 -->
+    <div class="card">
+        <h2>🛰️ 中国空间站 最新动态</h2>
+        <p><strong>当前状态：</strong>中国空间站「天宫」在轨稳定运行，长期有人驻留。</p>
+        <p><strong>最新任务：</strong>神舟十九号、二十号载人飞船持续执行轮换任务，航天员开展空间科学实验、出舱活动、设备维护。</p>
+        <p><strong>AI 智能应用：</strong>空间站搭载智能机械臂、AI自主管理系统，可自动监控舱内环境、调节生命支持系统、辅助航天员完成高难度操作。</p>
+        <p><strong>未来规划：</strong>持续拓展舱段，开展国际合作，成为近地轨道重要的太空实验室。</p>
+        <img src="https://picsum.photos/id/1045/800/450" alt="中国空间站" class="space-img">
+    </div>
+
+    <!-- 祝融号火星车 -->
+    <div class="card">
+        <h2>🔴 祝融号火星车 最新动态</h2>
+        <p><strong>着陆位置：</strong>火星乌托邦平原南部。</p>
+        <p><strong>工作状态：</strong>已完成巡视探测任务，获取大量火星地表影像、土壤成分、气象数据。</p>
+        <p><strong>核心成果：</strong>发现火星古代水活动痕迹，为研究火星生命、气候演化提供关键证据。</p>
+        <p><strong>AI 技术：</strong>祝融号搭载AI自主导航系统，可自动避障、规划路线、自主休眠/唤醒，实现无人干预的火星表面智能探测。</p>
+        <img src="https://picsum.photos/id/1039/800/450" alt="祝融号火星车" class="space-img">
+    </div>
+
+    <!-- 月球基地设想 -->
+    <div class="card">
+        <h2>🌕 未来月球基地 设想与规划</h2>
+        <p><strong>建设目标：</strong>2030年前中国将实现载人登月，中长期建设**国际月球科研站**。</p>
+        <p><strong>AI 智能作用：</strong>月球基地将全面实现AI自动化管理，包括：</p>
+        <ul style="margin-left: 1.5rem; color: #e2e8f0;">
+            <li>AI 控制月球采矿、3D打印建筑</li>
+            <li>智能生命保障与环境控制系统</li>
+            <li>无人机器人巡逻、维护设备</li>
+            <li>远程地球通信与自主决策</li>
+        </ul>
+        <p><strong>生活场景：</strong>航天员可在基地长期生活、开展科研，未来将成为人类走向深空的中转站。</p>
+        <img src="https://picsum.photos/id/1017/800/450" alt="月球基地设想图" class="space-img">
+    </div>
+</div>
+
+<footer>
+    © 2025 未来城市与AI智能 | 探索星辰大海
+</footer>
+
+</body>
+</html>

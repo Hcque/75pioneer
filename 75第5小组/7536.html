@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI在校园 - 智慧教育新生态</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 页面整体背景 - 蓝色科技渐变 */
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d1b36 100%);
+            color: #e6f1ff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 科技感背景线条装饰 */
+        .bg-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(23, 92, 211, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(23, 92, 211, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+        }
+
+        /* 页面标题 */
+        .page-title {
+            font-size: 32px;
+            background: linear-gradient(90deg, #64ffda, #5f9ea0, #4169e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        /* 返回主页按钮 - 蓝色科技风格 */
+        .back-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid rgba(136, 198, 255, 0.3);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+
+        /* 内容介绍区 */
+        .intro {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 卡片布局 */
+        .cards-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* 科技感卡片样式 */
+        .ai-card {
+            background: rgba(17, 34, 64, 0.8);
+            border: 1px solid rgba(136, 198, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 卡片悬浮动画效果 */
+        .ai-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(136, 198, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        /* 卡片顶部蓝色装饰条 */
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #34d399);
+        }
+
+        /* 卡片图标 */
+        .card-icon {
+            font-size: 40px;
+            color: #60a5fa;
+            margin-bottom: 20px;
+        }
+
+        /* 卡片标题 */
+        .card-title {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* 卡片内容 */
+        .card-desc {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* 重点文字高亮 */
+        .highlight {
+            color: #64ffda;
+            font-weight: 500;
+        }
+
+        /* 底部版权信息 */
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(100, 150, 255, 0.1);
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 24px;
+            }
+            .cards-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 科技感背景网格 -->
+    <div class="bg-lines"></div>
+
+    <div class="container">
+        <!-- 顶部标题 + 返回按钮 -->
+        <div class="header">
+            <h1 class="page-title">AI在校园 · 智慧学习新时代</h1>
+            <a href="index.html" class="back-btn">← 返回主页</a>
+        </div>
+
+        <!-- 页面介绍 -->
+        <div class="intro">
+            人工智能技术正深度融入校园教育，从作业批改、考勤管理到个性化学习推荐，全面革新传统教学模式，
+            打造高效、智能、个性化的现代化学习环境，让教育更精准、学习更高效。
+        </div>
+
+        <!-- AI应用卡片 -->
+        <div class="cards-wrapper">
+            <!-- 智能批改作业 -->
+            <div class="ai-card">
+                <div class="card-icon">✍️</div>
+                <h3 class="card-title">智能批改作业</h3>
+                <p class="card-desc">
+                    AI作业批改系统可<span class="highlight">自动识别客观题、主观题、作文、公式</span>，秒级完成批改与评分，
+                    大幅减轻教师工作负担。系统自动生成错题分析报告，精准定位学生知识薄弱点，
+                    为针对性教学提供数据支撑，让教学反馈更及时、更高效。
+                </p>
+            </div>
+
+            <!-- 人脸识别考勤 -->
+            <div class="ai-card">
+                <div class="card-icon">👤</div>
+                <h3 class="card-title">人脸识别考勤</h3>
+                <p class="card-desc">
+                    校园<span class="highlight">人脸识别智能考勤系统</span>实现无感快速签到，替代传统点名、刷卡方式，
+                    考勤数据实时同步至管理后台，自动统计出勤、迟到、缺勤情况。
+                    同时保障校园安全，有效识别陌生人员，构建智能化、安全化的校园管理体系。
+                </p>
+            </div>
+
+            <!-- 个性化学习推荐 -->
+            <div class="ai-card">
+                <div class="card-icon">📚</div>
+                <h3 class="card-title">个性化学习推荐</h3>
+                <p class="card-desc">
+                    基于大数据与AI算法，<span class="highlight">分析学生学习轨迹、能力水平、兴趣偏好</span>，
+                    智能推送专属学习资源、习题、课程与学习计划。实现因材施教，
+                    让每个学生获得最适合自己的学习路径，全面提升学习效率与学习效果。
+                </p>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            © 2025 AI智慧校园 | 科技赋能教育，创新引领未来
+        </div>
+    </div>
+</body>
+</html>

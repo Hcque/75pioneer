@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI在校园 - 智慧教育新时代</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a1628;
+            --secondary: #0f2847;
+            --accent: #00d4ff;
+            --accent2: #7b2ff7;
+            --accent3: #0066ff;
+            --glow: rgba(0, 212, 255, 0.4);
+            --glass: rgba(15, 40, 71, 0.6);
+            --text: #e0f0ff;
+            --text-dim: #8bacc8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== 粒子背景 ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== 网格背景 ===== */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 40px;
+            background: rgba(10, 22, 40, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(0, 212, 255, 0.6); }
+        }
+
+        .nav-logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-back:hover::before {
+            left: 100%;
+        }
+
+        .btn-back:hover {
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* ===== Hero区域 ===== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            50% { background-position: 200% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--accent3), var(--accent2));
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 25px rgba(0, 102, 255, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(0, 102, 255, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* 滚动指示器 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ===== 统计栏 ===== */
+        .stats-bar {
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.03));
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 212, 255, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        /* ===== 通用Section ===== */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(123, 47, 247, 0.1);
+            border: 1px solid rgba(123, 47, 247, 0.2);
+            font-size: 0.8rem;
+            color: #b388ff;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== 功能卡片区 ===== */
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            position: relative;
+            border-radius: 24px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            padding: 40px 32px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 212, 255, 0.06), transparent 50%);
+            pointer-events: none;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 212, 255, 0.05);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .feature-icon.icon-1 {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 102, 255, 0.15));
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .feature-icon.icon-2 {
+            background: linear-gradient(135deg, rgba(123, 47, 247, 0.15), rgba(0, 102, 255, 0.15));
+            box-shadow: 0 0 30px rgba(123, 47, 247, 0.1);
+        }
+
+        .feature-icon.icon-3 {
+            background: linear-gradient(135deg, rgba(0, 200, 150, 0.15), rgba(0, 212, 255, 0.15));
+            box-shadow: 0 0 30px rgba(0, 200, 150, 0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .feature-card .desc {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .feature-tags span {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            background: rgba(0, 212, 255, 0.06);
+            border: 1px solid rgba(0, 212, 255, 0.12);
+            color: var(--accent);
+        }
+
+        .feature-stats {
+            display: flex;
+            gap: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .feature-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* ===== 详情Section ===== */
+        .detail-section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+        }
+
+        .detail-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-row.reverse .detail-visual {
+            order: -1;
+        }
+
+        .detail-content h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .detail-content p {
+            color: var(--text-dim);
+            line-height: 1.9;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .detail-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .detail-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .detail-list li .check {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .detail-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-card {
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 4/3;
+            border-radius: 24px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.08), transparent 60%);
+        }
+
+        .visual-card .icon-large {
+            font-size: 80px;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .visual-card .visual-label {
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .visual-card .visual-sublabel {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        /* 装饰圆环 */
+        .orbit-ring {
+            position: absolute;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .orbit-ring:nth-child(1) {
+            width: 300px;
+            height: 300px;
+        }
+
+        .orbit-ring:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            animation-duration: 30s;
+            animation-direction: reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== 时间线 ===== */
+        .timeline-section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+        }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 72px;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 18px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-year {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* ===== CTA区域 ===== */
+        .cta-section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .cta-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.15), rgba(123, 47, 247, 0.15));
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 33px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
+            background-size: 200% auto;
+            animation: gradientShift 4s ease infinite;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .cta-card h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-card p {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.06);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== 动画 ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .detail-row.reverse .detail-visual {
+                order: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cta-card {
+                padding: 40px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .stat-item {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 1.6rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 28px 24px;
+            }
+        }
+
+        /* ===== 发光装饰 ===== */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 102, 255, 0.08);
+            top: 10%;
+            right: -100px;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .glow-orb-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(123, 47, 247, 0.06);
+            bottom: 20%;
+            left: -80px;
+            animation: orbFloat 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -40px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+
+        /* 代码装饰 */
+        .code-decoration {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.65rem;
+            color: rgba(0, 212, 255, 0.08);
+            line-height: 1.8;
+            pointer-events: none;
+            writing-mode: vertical-rl;
+        }
+
+        @media (max-width: 768px) {
+            .code-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 粒子画布 -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 网格背景 -->
+    <div class="grid-bg"></div>
+
+    <!-- 发光球体 -->
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+
+    <!-- 代码装饰 -->
+    <div class="code-decoration">
+        const ai = new AI(); ai.learn(); ai.teach(); future.education = ai.transform(); while(true) { innovate(); }
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">🎓</div>
+            <span class="nav-logo-text">AI Campus</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">核心功能</a>
+            <a href="#details">技术详情</a>
+            <a href="#timeline">发展历程</a>
+            <a href="#cta">开始使用</a>
+            <a href="index.html" class="btn-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                返回主页
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                智慧教育 · 未来已来
+            </div>
+            <h1>
+                <span class="gradient-text">AI 重新定义</span><br>
+                校园学习方式
+            </h1>
+            <p>
+                从智能批改到人脸识别考勤，从个性化推荐到自适应学习，
+                人工智能正在深刻改变教育的每一个环节，让教学更高效、学习更精准。
+            </p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn-primary">
+                    探索功能
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="#details" class="btn-secondary">
+                    了解更多
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下滚动</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- 统计栏 -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="96">0%</div>
+                <div class="stat-label">批改准确率</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="85">0%</div>
+                <div class="stat-label">学习效率提升</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="2000">0+</div>
+                <div class="stat-label">覆盖学校数量</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="50">0万+</div>
+                <div class="stat-label">服务学生人数</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心功能 -->
+    <section class="section" id="features">
+        <div class="section-header fade-in">
+            <div class="section-tag">✦ Core Features</div>
+            <h2>三大核心 AI 功能</h2>
+            <p>深度融合人工智能技术，构建智慧校园新生态</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- 卡片1：智能批改 -->
+            <div class="feature-card">
+                <div class="feature-icon icon-1">📝</div>
+                <h3>智能批改作业</h3>
+                <p class="desc">
+                    基于自然语言处理与深度学习技术，AI 可自动识别学生作业中的答案，
+                    进行精准批改与评分。支持选择题、填空题、简答题甚至作文批改，
+                    大幅减轻教师负担，提升反馈效率。
+                </p>
+                <div class="feature-tags">
+                    <span>NLP 自然语言处理</span>
+                    <span>图像识别</span>
+                    <span>自动评分</span>
+                    <span>错题分析</span>
+                </div>
+                <div class="feature-stats">
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">96%</span>
+                        <span class="feature-stat-label">批改准确率</span>
+                    </div>
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">&lt;2s</span>
+                        <span class="feature-stat-label">单题批改时间</span>
+                    </div>
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">70%</span>
+                        <span class="feature-stat-label">教师时间节省</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片2：人脸识别考勤 -->
+            <div class="feature-card">
+                <div class="feature-icon icon-2">👤</div>
+                <h3>人脸识别考勤</h3>
+                <p class="desc">
+                    利用深度学习面部识别算法，实现无感考勤打卡。学生进入教室即可自动完成签到，
+                    系统实时记录出勤数据并生成统计报表，有效杜绝代签现象，
+                    保障校园安全管理。
+                </p>
+                <div class="feature-tags">
+                    <span>深度学习</span>
+                    <span>活体检测</span>
+                    <span>实时统计</span>
+                    <span>安全加密</span>
+                </div>
+                <div class="feature-stats">
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">99.7%</span>
+                        <span class="feature-stat-label">识别准确率</span>
+                    </div>
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">0.3s</span>
+                        <span class="feature-stat-label">识别速度</span>
+                    </div>
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">100%</span>
+                        <span class="feature-stat-label">防代签率</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片3：个性化学习推荐 -->
+            <div class="feature-card">
+                <div class="feature-icon icon-3">🎯</div>
+                <h3>个性化学习推荐</h3>
+                <p class="desc">
+                    通过分析学生的学习行为、知识掌握程度和兴趣偏好，
+                    AI 系统为每位学生定制专属学习路径，智能推荐练习题目、
+                    视频课程和学习资料，实现真正的因材施教。
+                </p>
+                <div class="feature-tags">
+                    <span>知识图谱</span>
+                    <span>协同过滤</span>
+                    <span>学习画像</span>
+                    <span>自适应引擎</span>
+                </div>
+                <div class="feature-stats">
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">85%</span>
+                        <span class="feature-stat-label">效率提升</span>
+                    </div>
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">3x</span>
+                        <span class="feature-stat-label">知识点掌握速度</span>
+                    </div>
+                    <div class="feature-stat">
+                        <span class="feature-stat-value">92%</span>
+                        <span class="feature-stat-label">学生满意度</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术详情 -->
+    <section class="detail-section" id="details">
+        <div class="detail-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">✦ Technology</div>
+                <h2>技术深度解析</h2>
+                <p>了解 AI 如何在校园场景中落地应用</p>
+            </div>
+
+            <!-- 详情1 -->
+            <div class="detail-row">
+                <div class="detail-content fade-in">
+                    <h3>📝 智能批改如何工作？</h3>
+                    <p>
+                        智能批改系统融合了 OCR 光学字符识别、NLP 自然语言处理和知识图谱技术。
+                        系统首先将纸质作业数字化，然后通过预训练的大语言模型理解题目意图，
+                        对比标准答案进行评分，最后生成详细的错因分析报告。
+                    </p>
+                    <ul class="detail-list">
+                        <li>
+                            <span class="check">✓</span>
+                            <span>支持手写体识别，对中文、英文、数学公式均有高准确率</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>作文批改可评估逻辑结构、语法错误、内容丰富度等多维度指标</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>自动生成班级学情报告，帮助教师精准定位教学薄弱点</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>支持多科目、多年级、多题型的灵活配置与扩展</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="detail-visual fade-in">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="visual-card">
+                        <div class="icon-large">📝</div>
+                        <div class="visual-label">AI 智能批改引擎</div>
+                        <div class="visual-sublabel">OCR + NLP + Knowledge Graph</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 详情2 -->
+            <div class="detail-row reverse">
+                <div class="detail-content fade-in">
+                    <h3>👤 人脸识别考勤的优势</h3>
+                    <p>
+                        基于深度卷积神经网络的人脸识别系统，能够在复杂光照、遮挡等条件下
+                        实现高精度识别。活体检测技术有效防止照片、视频等作弊手段，
+                        确保考勤数据的真实可靠。
+                    </p>
+                    <ul class="detail-list">
+                        <li>
+                            <span class="check">✓</span>
+                            <span>毫秒级响应速度，支持千人级别同时并发识别</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>活体检测防伪：红外+3D结构光双重验证</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>与校园管理系统无缝对接，数据实时同步</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>严格遵循隐私保护法规，数据加密存储与传输</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="detail-visual fade-in">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="visual-card">
+                        <div class="icon-large">👤</div>
+                        <div class="visual-label">人脸识别考勤系统</div>
+                        <div class="visual-sublabel">CNN + Liveness Detection</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 详情3 -->
+            <div class="detail-row">
+                <div class="detail-content fade-in">
+                    <h3>🎯 个性化推荐的奥秘</h3>
+                    <p>
+                        系统通过采集学生的学习轨迹数据，构建多维度的学习者画像。
+                        结合知识图谱与协同过滤算法，精准识别每个学生的知识盲区，
+                        动态调整推荐策略，让学习路径始终与学生的能力水平匹配。
+                    </p>
+                    <ul class="detail-list">
+                        <li>
+                            <span class="check">✓</span>
+                            <span>知识图谱覆盖 K12 全学科，超 50 万个知识点节点</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>基于遗忘曲线的智能复习提醒，巩固长期记忆</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>学习风格自适应：视觉型、听觉型、实践型差异化推荐</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>教师端可实时查看学生进度，及时调整教学计划</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="detail-visual fade-in">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="visual-card">
+                        <div class="icon-large">🎯</div>
+                        <div class="visual-label">个性化推荐引擎</div>
+                        <div class="visual-sublabel">Knowledge Graph + Collaborative Filtering</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发展历程时间线 -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-header fade-in">
+            <div class="section-tag">✦ Timeline</div>
+            <h2>AI 教育发展时间线</h2>
+            <p>从概念到落地，AI 在教育领域的演进之路</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2018</div>
+                <h4>智能批改初探</h4>
+                <p>首批 AI 批改系统进入试点学校，主要应用于选择题和填空题的自动评分，批改准确率达到 85%。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2019</div>
+                <h4>人脸识别校园应用</h4>
+                <p>人脸识别技术开始规模化应用于校园考勤与安全管理，多所高校部署智能门禁与考勤系统。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2020</div>
+                <h4>疫情催化在线教育</h4>
+                <p>疫情期间在线教育爆发式增长，AI 技术在远程教学、学情分析、智能辅导等场景得到广泛应用。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2021</div>
+                <h4>个性化推荐成熟</h4>
+                <p>基于知识图谱的个性化学习推荐系统趋于成熟，开始实现真正的"因材施教"，学习效率提升显著。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2022</div>
+                <h4>大模型赋能教育</h4>
+                <p>大语言模型的出现让 AI 教育应用进入新阶段，智能答疑、作文批改、编程辅导等能力实现质的飞跃。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2024</div>
+                <h4>智慧校园全面普及</h4>
+                <p>AI 技术深度融入校园教学、管理、服务全链条，智慧校园从概念走向常态化运营，惠及千万师生。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta-section" id="cta">
+        <div class="cta-card fade-in">
+            <h2>准备好迎接 <span class="gradient-text">智慧教育</span> 新时代了吗？</h2>
+            <p>
+                让 AI 成为教学的得力助手，让每个学生都能享受个性化的学习体验。<br>
+                加入我们，共同探索教育的无限可能。
+            </p>
+            <div class="cta-buttons">
+                <a href="index.html" class="btn-back" style="padding: 14px 36px; font-size: 1rem;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                    返回主页
+                </a>
+                <a href="#features" class="btn-primary">
+                    重新浏览功能
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2024 AI Campus · 智慧教育平台 | 用 AI 点亮教育未来</p>
+            <div class="footer-links">
+                <a href="index.html">返回主页</a>
+                <a href="#features">核心功能</a>
+                <a href="#details">技术详情</a>
+                <a href="#timeline">发展历程</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 粒子背景 =====
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (mouse.x !== null) {
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        this.x += dx / dist * 0.8;
+                        this.y += dy / dist * 0.8;
+                    }
+                }
+
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // ===== 导航栏滚动效果 =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== 滚动动画 =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .feature-card, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== 数字递增动画 =====
+        function animateNumbers() {
+            document.querySelectorAll('.stat-number').forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                const suffix = el.textContent.replace('0', '');
+                const duration = 2000;
+                const start = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(eased * target);
+                    el.textContent = current + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+
+        // ===== 卡片鼠标跟随光效 =====
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', x + '%');
+                card.style.setProperty('--mouse-y', y + '%');
+            });
+        });
+
+        // ===== 平滑锚点滚动 =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

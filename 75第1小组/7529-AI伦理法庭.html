@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI伦理法庭 - 探索AI技术伦理边界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 页面基础样式与背景 */
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #e6f1ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 科技感背景网格特效 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(100, 150, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 150, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        /* 法庭标题特效 */
+        .court-title {
+            font-size: 42px;
+            color: #64ffda;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .court-subtitle {
+            font-size: 18px;
+            color: #a8b2d3;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 返回主页按钮 */
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
+            background: linear-gradient(45deg, #0056b3, #003d7a);
+        }
+
+        /* 内容卡片通用样式 */
+        .card {
+            background: rgba(17, 34, 64, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.4);
+        }
+
+        /* 卡片标题 */
+        .card-title {
+            font-size: 28px;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: #64ffda;
+        }
+
+        /* 内容文本 */
+        .card-content {
+            font-size: 16px;
+            color: #cbd5e1;
+        }
+
+        .card-content p {
+            margin-bottom: 15px;
+        }
+
+        .card-content ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .card-content li {
+            margin-bottom: 8px;
+        }
+
+        /* 风险标签样式 */
+        .risk-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 8px;
+            margin-bottom: 10px;
+        }
+
+        .danger {
+            background-color: rgba(255, 59, 48, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .warning {
+            background-color: rgba(255, 149, 0, 0.2);
+            color: #ffcc00;
+            border: 1px solid #ffcc00;
+        }
+
+        /* 辩论板块样式 */
+        .debate-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .debate-side {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .affirmative {
+            border-left: 4px solid #00d4ff;
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .negative {
+            border-left: 4px solid #ff6b6b;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .debate-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* 动画效果 */
+        @keyframes glow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .glow {
+            animation: glow 2s infinite;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .court-title {
+                font-size: 32px;
+            }
+            .debate-section {
+                grid-template-columns: 1fr;
+            }
+            .back-home {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 返回主页按钮 -->
+    <button class="back-home" onclick="7518-主页.html">
+        <i class="fas fa-home"></i> 返回主页
+    </button>
+
+    <div class="container">
+        <!-- 页面头部 -->
+        <header class="header">
+            <h1 class="court-title glow">
+                <i class="fas fa-gavel"></i> AI伦理法庭
+            </h1>
+            <p class="court-subtitle">
+                聚焦人工智能技术伦理争议，深度探讨AI应用边界，守护数字时代公平与安全
+            </p>
+        </header>
+
+        <!-- AI换脸风险模块 -->
+        <section class="card">
+            <h2 class="card-title">
+                <i class="fas fa-user-secret"></i> 案件一：AI换脸技术伦理争议
+            </h2>
+            <div class="card-content">
+                <div class="risk-tag danger">高风险</div>
+                <div class="risk-tag warning">法律盲区</div>
+                
+                <p>AI换脸（Deepfake）技术通过人工智能算法将他人面部替换到视频、图像中，实现以假乱真的效果，已成为当下最具争议的AI技术之一。</p>
+                
+                <h3 style="color: #64ffda; margin: 15px 0;">核心风险：</h3>
+                <ul>
+                    <li><strong>诈骗与诽谤</strong>：伪造名人、亲友视频实施电信诈骗，制作虚假不雅视频恶意诽谤他人</li>
+                    <li><strong>舆论操纵</strong>：伪造政治人物、公众人物言论，扰乱社会舆论与公共秩序</li>
+                    <li><strong>肖像权侵犯</strong>：未经授权使用他人面部特征，严重侵害公民肖像权与人格权</li>
+                    <li><strong>信任危机</strong>：导致视频、图像证据可信度崩塌，破坏社会信任体系</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 算法偏见模块 -->
+        <section class="card">
+            <h2 class="card-title">
+                <i class="fas fa-balance-scale"></i> 案件二：算法偏见与歧视问题
+            </h2>
+            <div class="card-content">
+                <div class="risk-tag warning">公平性缺失</div>
+                <div class="risk-tag danger">系统性歧视</div>
+                
+                <p>算法偏见是指人工智能系统在训练数据、模型设计中携带的歧视性倾向，导致对特定群体的不公平对待，广泛存在于招聘、信贷、司法等领域。</p>
+                
+                <h3 style="color: #64ffda; margin: 15px 0;">典型场景：招聘算法歧视</h3>
+                <ul>
+                    <li><strong>性别歧视</strong>：算法优先推荐男性求职者，歧视女性、孕期女性求职者</li>
+                    <li><strong>年龄歧视</strong>：自动过滤35岁以上应聘者，违背就业公平原则</li>
+                    <li><strong>地域/学历歧视</strong>：对特定院校、地域人群设置隐性门槛</li>
+                    <li><strong>歧视根源</strong>：训练数据包含历史歧视信息，算法放大并固化社会偏见</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 隐私泄露模块 -->
+        <section class="card">
+            <h2 class="card-title">
+                <i class="fas fa-shield-alt"></i> 案件三：AI时代的隐私泄露危机
+            </h2>
+            <div class="card-content">
+                <div class="risk-tag danger">隐私裸奔</div>
+                <div class="risk-tag warning">数据滥用</div>
+                
+                <p>AI技术的发展高度依赖海量数据，人脸识别、语音识别、行为分析等技术让个人隐私处于高度暴露状态，形成全方位的隐私监控。</p>
+                
+                <h3 style="color: #64ffda; margin: 15px 0;">主要危害：</h3>
+                <ul>
+                    <li><strong>生物信息泄露</strong>：人脸、指纹、声纹等不可更改的生物数据被非法收集与贩卖</li>
+                    <li><strong>行为全面监控</strong>：AI算法24小时分析个人轨迹、偏好、社交关系，无隐私死角</li>
+                    <li><strong>数据黑产交易</strong>：个人隐私数据被用于精准诈骗、骚扰营销、恶意勒索</li>
+                    <li><strong>知情权缺失</strong>：用户不知情的情况下被AI采集、分析、利用个人数据</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 模拟辩论板块 -->
+        <section class="card">
+            <h2 class="card-title">
+                <i class="fas fa-comments"></i> 伦理辩论：AI发展与伦理约束的平衡
+            </h2>
+            <div class="card-content">
+                <p style="text-align: center; font-size: 18px; margin-bottom: 25px; color: #64ffda;">
+                    辩题：AI技术应用应以创新优先 vs AI技术应用应以伦理优先
+                </p>
+                
+                <div class="debate-section">
+                    <!-- 正方观点 -->
+                    <div class="debate-side affirmative">
+                        <h3 class="debate-title" style="color: #00d4ff;">正方：技术创新优先</h3>
+                        <ul>
+                            <li>AI创新是科技进步核心动力，过度约束会阻碍技术发展</li>
+                            <li>技术本身无善恶，风险可通过后期监管弥补</li>
+                            <li>全球科技竞争激烈，创新滞后将导致国家/企业落后</li>
+                            <li>伦理标准具有主观性，不应成为技术探索的枷锁</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 反方观点 -->
+                    <div class="debate-side negative">
+                        <h3 class="debate-title" style="color: #ff6b6b;">反方：伦理约束优先</h3>
+                        <ul>
+                            <li>AI技术风险不可逆，必须前置伦理审查，防范未然</li>
+                            <li>技术滥用会侵犯人权、破坏公平，违背人类核心价值</li>
+                            <li>无伦理的AI会加剧社会不平等，威胁公共安全</li>
+                            <li>科技最终服务于人，伦理底线不可突破</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
